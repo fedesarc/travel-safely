@@ -24,6 +24,10 @@ jobs:
         run: node scripts/fetch-alerts.mjs
         continue-on-error: true
         timeout-minutes: 10
+      - name: Incendi dal satellite, scontri e proteste
+        run: node scripts/fetch-signals.mjs
+        continue-on-error: true
+        timeout-minutes: 8
       - name: Notizie per paese (raccolta completa solo a orario, altrimenti si riusano quelle pubblicate)
         run: node scripts/fetch-news.mjs ${{ (github.event.schedule == '22 */6 * * *' || inputs.notizie) && '--aggiorna' || '' }}
         continue-on-error: true

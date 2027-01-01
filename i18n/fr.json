@@ -276,5 +276,12 @@
  "w_rain": "fortes pluies",
  "w_tsu": "tsunami",
  "w_hydro": "glissements de terrain et crues soudaines",
- "w_other": "autre danger"
+ "w_other": "autre danger",
+ "f_satfire": "Sources de chaleur vues par satellite ces dernières 24 heures, la plus proche à {km} km : incendies, brûlages agricoles ou sites industriels.",
+ "f_clash": "Informations sur des affrontements ou violences à {a}, à {km} km, ces dernières 48 heures : {n} sites d'actualité. Signal automatique, peut être erroné.",
+ "f_protest": "Informations sur des manifestations à {a}, à {km} km, ces dernières 48 heures : {n} sites d'actualité. Signal automatique, peut être erroné.",
+ "sig_fire": "Source de chaleur vue par satellite",
+ "sig_clash": "Affrontements ou violences signalés",
+ "sig_protest": "Manifestations signalées",
+ "sig_note": "{n} sites d'actualité. Signal automatique, peut être erroné."
 }

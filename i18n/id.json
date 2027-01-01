@@ -276,5 +276,12 @@
  "w_rain": "hujan lebat",
  "w_tsu": "tsunami",
  "w_hydro": "tanah longsor dan banjir bandang",
- "w_other": "bahaya lain"
+ "w_other": "bahaya lain",
+ "f_satfire": "Sumber panas yang terlihat satelit dalam 24 jam terakhir, terdekat {km} km: kebakaran hutan, pembakaran lahan, atau pabrik.",
+ "f_clash": "Berita bentrokan atau kekerasan di {a}, {km} km, dalam 48 jam terakhir: {n} situs berita. Sinyal otomatis, bisa keliru.",
+ "f_protest": "Berita protes di {a}, {km} km, dalam 48 jam terakhir: {n} situs berita. Sinyal otomatis, bisa keliru.",
+ "sig_fire": "Sumber panas dari satelit",
+ "sig_clash": "Berita bentrokan atau kekerasan",
+ "sig_protest": "Berita protes",
+ "sig_note": "{n} situs berita. Sinyal otomatis, bisa keliru."
 }

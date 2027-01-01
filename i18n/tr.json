@@ -276,5 +276,12 @@
  "w_rain": "şiddetli yağmur",
  "w_tsu": "tsunami",
  "w_hydro": "heyelan ve ani su baskını",
- "w_other": "başka tehlike"
+ "w_other": "başka tehlike",
+ "f_satfire": "Son 24 saatte uydudan görülen ısı kaynakları, en yakını {km} km uzakta: orman yangını, anız yakma veya sanayi tesisi.",
+ "f_clash": "Son 48 saatte çatışma veya şiddet haberleri: {a}, {km} km uzakta, {n} haber sitesi. Otomatik işaret, yanlış olabilir.",
+ "f_protest": "Son 48 saatte protesto haberleri: {a}, {km} km uzakta, {n} haber sitesi. Otomatik işaret, yanlış olabilir.",
+ "sig_fire": "Uydudan görülen ısı kaynağı",
+ "sig_clash": "Çatışma veya şiddet haberleri",
+ "sig_protest": "Protesto haberleri",
+ "sig_note": "{n} haber sitesi. Otomatik işaret, yanlış olabilir."
 }

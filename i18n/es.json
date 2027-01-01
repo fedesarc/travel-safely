@@ -276,5 +276,12 @@
  "w_rain": "lluvias intensas",
  "w_tsu": "tsunami",
  "w_hydro": "deslizamientos y crecidas de arroyos",
- "w_other": "otro peligro"
+ "w_other": "otro peligro",
+ "f_satfire": "Focos de calor vistos por satélite en las últimas 24 horas, el más cercano a {km} km: incendios, quemas agrícolas o instalaciones industriales.",
+ "f_clash": "Noticias de enfrentamientos o violencia en {a}, a {km} km, en las últimas 48 horas: {n} sitios de noticias. Señal automática, puede ser errónea.",
+ "f_protest": "Noticias de protestas en {a}, a {km} km, en las últimas 48 horas: {n} sitios de noticias. Señal automática, puede ser errónea.",
+ "sig_fire": "Foco de calor visto por satélite",
+ "sig_clash": "Noticias de enfrentamientos o violencia",
+ "sig_protest": "Noticias de protestas",
+ "sig_note": "{n} sitios de noticias. Señal automática, puede ser errónea."
 }

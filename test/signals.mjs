@@ -1,0 +1,8 @@
+// node test/signals.mjs
+import assert from 'assert';import {cells,gdelt,merge} from '../scripts/fetch-signals.mjs';
+const d=new Date(Date.now()-2*36e5).toISOString(),D=d.slice(0,10),T=d.slice(11,13)+d.slice(14,16),h='latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,confidence,version,bright_ti5,frp,daynight';const r=(a,o,c,f)=>`${a},${o},300,.4,.4,${D},${+T},N,${c},2.0NRT,290,${f},N`;
+const c=cells([[h,r(42.5,13.5,'nominal',40),r(42.505,13.505,'high',30),r(10,10,'nominal',2),r(20,20,'nominal',50),r(30,30,'low',90)].join('\n')]);assert.equal(c.rows,4);assert.deepEqual(c.list.map(x=>x[2]).sort(),[50,70].sort(),'scarta isolati deboli e bassa fiducia');
+assert.throws(()=>cells(['a,b\n1,2']));
+const row=(root,type,la,lo,url,o={})=>{const v=Array(61).fill('');v[1]=D.replace(/-/g,'');v[25]='1';v[28]=root;v[51]=type;v[52]='Atene, Attiki, Greece';v[56]=la;v[57]=lo;v[59]=D.replace(/-/g,'')+T+'00';v[60]=url;Object.entries(o).forEach(([k,x])=>v[k]=x);return v.join('\t')};
+const e=gdelt([row('14','4',37.98,23.73,'https://www.a.gr/1'),row('14','4',37.98,23.73,'https://b.gr/1'),row('14','4',37.98,23.73,'https://a.gr/2'),row('19','1',39,22,'https://c.gr/1'),row('04','4',37,23,'https://c.gr/1'),row('19','4',37,23,'https://c.gr/1',{1:'20200101'}),row('19','4',37,23,'nonurl')].join('\n'));
+assert.equal(e.length,3);let m=merge([],e);assert.equal(m.length,1);assert.equal(Object.keys(m[0].S).length,2,'siti diversi, non articoli');m=merge(m,[{...e[0],s:'c.gr'}]);assert.equal(Object.keys(m[0].S).length,3);m[0].S['a.gr']=1;assert.equal(Object.keys(merge(m,[])[0].S).length,2,'i vecchi scadono');console.log('segnali: tutto ok');

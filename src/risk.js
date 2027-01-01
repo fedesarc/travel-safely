@@ -6,6 +6,7 @@ import seedAdv from '../data/advisories.json';
 import airports from '../data/airports.json';
 import {lang} from './i18n.js';
 import {loadAlerts,alertItems,textOnly,covered,readOK} from './alerts.js';
+import {loadSignals,signalItems,signalsOK} from './signals.js';
 import {NEWS_SERVER} from './config.js';
 export const CATS=['pol','soc','nat','met','air','ter','hea','acc'];
 export const level=s=>s==null?0:s<20?1:s<40?2:s<60?3:s<80?4:5;
@@ -110,7 +111,7 @@ export function combine(items){const cats={};for(const c of CATS){const l=items.
   if(c==='pol'){const g=l.filter(i=>/^f_(us|ca|uk_all|uk_ess|uk_parts|uk_named)$/.test(i.k)).map(i=>i.s),o=l.filter(i=>!/^f_(us|ca|uk_)/.test(i.k))[0]?.s||0;const gov=g.length?.6*Math.max(...g)+.4*g.reduce((a,b)=>a+b)/g.length:0;s=Math.max(gov,o)}
   const rest=l.slice(1).reduce((a,i)=>a+i.s,0);s=Math.min(100,s+(100-s)*Math.min(.2,rest/900));cats[c]=Math.round(s)}
  const v=Object.values(cats).sort((a,b)=>b-a);let t=v[0];[.22,.12,.07].forEach((w,i)=>{t+=(100-t)*w*(v[i+1]||0)/100});return{cats,score:Math.round(Math.min(100,t))}}
-export function light(p,cc,wx,ev,sea,al){const it=[...(al?alertItems(p):[]),...countryItems(cc),...zoneItems(p),...eventItems(p,ev),...(wx?wxItems(wx):[]),...(sea||[])];return{items:it,...combine(it)}}
+export function light(p,cc,wx,ev,sea,al){const it=[...(al?[...alertItems(p),...signalItems(p)]:[]),...countryItems(cc),...zoneItems(p),...eventItems(p,ev),...(wx?wxItems(wx):[]),...(sea||[])];return{items:it,...combine(it)}}
 export async function place(lat,lon){const d=await getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(5)}&lon=${wrapLon(lon).toFixed(5)}&zoom=14&accept-language=${lang()}`,{ttl:86400,store:true});return d}
 const namesEn=async(lat,lon)=>{const d=await getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(5)}&lon=${wrapLon(lon).toFixed(5)}&zoom=10&accept-language=en`,{ttl:86400,store:true});const a=d.address||{};const o=[];for(const k of['state','region','province','state_district','county','district','city','town','municipality'])if(a[k]){o.push(a[k],a[k].replace(/\s+(Region|Province|State|Governorate|District|County|Oblast|Prefecture|Zone|Department)$/i,''))}return[...new Set(o)]};
 // ---------- valutazione completa di un punto
@@ -125,6 +126,7 @@ export async function assess(lat,lon,onPart){lon=wrapLon(lon);const P=[lat,lon],
   run('Open-Meteo',weather([P]),d=>{A.wx=d[0];items.push(...wxItems(d[0]))}),
   run('Open-Meteo Air',getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?${q([P])}&current=european_aqi,pm2_5,pm10,dust`,{ttl:900}),d=>{const a=d.current?.european_aqi;A.aqi=a;if(a>=40)items.push({c:'air',k:'f_aqi',p:{n:r0(a),pm:r0(d.current.pm2_5)},s:a>=150?84:a>=100?64:a>=80?46:a>=60?30:16,n:'Copernicus / Open-Meteo',u:'https://open-meteo.com/en/docs/air-quality-api'})}),
   run('Terrain',relief(lat,lon),d=>{A.alt=d.alt;items.push(...terItems(d,A.sea))})];
+ jobs.push((async()=>{try{await loadSignals()}catch{}const ok=signalsOK();src['NASA FIRMS']=ok.fires;src.GDELT=ok.ev;items.push(...signalItems(P));Object.assign(A,combine(items));onPart&&onPart(A)})());
  jobs.push((async()=>{const n='@al_src';try{const d=await loadAlerts();let nm=null;if(textOnly(cc))nm=await namesEn(lat,lon).catch(()=>null);const l=alertItems(P,cc,nm);items.push(...l);A.alerts=l.length;A.alertsT=d.t;A.cov=cc?covered(cc):null;src[n]=readOK(cc)}catch{src[n]=false}Object.assign(A,combine(items));onPart&&onPart(A)})());
  if(A.sea||A.coastNear)jobs.push(run('Open-Meteo Marine',marine([P]),d=>{A.marine=d[0];items.push(...seaItems(d[0]))}));
  if(!A.sea)jobs.push(run('OpenStreetMap',osm(lat,lon),d=>{A.hosp=d.hosp;items.push(...d.items)}));

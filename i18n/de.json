@@ -276,5 +276,12 @@
  "w_rain": "Starkregen",
  "w_tsu": "Tsunami",
  "w_hydro": "Erdrutsche und Sturzfluten",
- "w_other": "andere Gefahr"
+ "w_other": "andere Gefahr",
+ "f_satfire": "Hitzequellen vom Satelliten in den letzten 24 Stunden, nächste in {km} km: Waldbrände, Feldbrände oder Industrieanlagen.",
+ "f_clash": "Nachrichten über Zusammenstöße oder Gewalt in {a}, {km} km entfernt, in den letzten 48 Stunden: {n} Nachrichtenseiten. Automatisches Signal, kann falsch sein.",
+ "f_protest": "Nachrichten über Proteste in {a}, {km} km entfernt, in den letzten 48 Stunden: {n} Nachrichtenseiten. Automatisches Signal, kann falsch sein.",
+ "sig_fire": "Hitzequelle vom Satelliten",
+ "sig_clash": "Nachrichten über Zusammenstöße oder Gewalt",
+ "sig_protest": "Nachrichten über Proteste",
+ "sig_note": "{n} Nachrichtenseiten. Automatisches Signal, kann falsch sein."
 }

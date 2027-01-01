@@ -276,5 +276,12 @@
  "w_rain": "heavy rain",
  "w_tsu": "tsunami",
  "w_hydro": "landslides and streams in flood",
- "w_other": "other danger"
+ "w_other": "other danger",
+ "f_satfire": "Heat sources seen by satellite in the last 24 hours, nearest {km} km away: wildfires, farm burning or industrial plants.",
+ "f_clash": "News of clashes or violence in {a}, {km} km away, in the last 48 hours: {n} news sites. Automatic signal, it may be wrong.",
+ "f_protest": "News of protests in {a}, {km} km away, in the last 48 hours: {n} news sites. Automatic signal, it may be wrong.",
+ "sig_fire": "Heat source seen by satellite",
+ "sig_clash": "News of clashes or violence",
+ "sig_protest": "News of protests",
+ "sig_note": "{n} news sites. Automatic signal, it may be wrong."
 }
