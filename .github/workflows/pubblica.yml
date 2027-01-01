@@ -4,7 +4,7 @@ on:
   schedule: [{cron: '17 */6 * * *'}]   # avvisi dei governi rinnovati ogni 6 ore
   workflow_dispatch:
 permissions: {contents: read, pages: write, id-token: write}
-concurrency: {group: pages, cancel-in-progress: true}
+concurrency: {group: pages, cancel-in-progress: false}
 jobs:
   pubblica:
     runs-on: ubuntu-latest
@@ -15,6 +15,10 @@ jobs:
         with: {node-version: 22, cache: npm}
       - run: npm ci
       - run: npm run data
+      - name: Notizie per paese (raccolta completa solo a orario, altrimenti si riusano quelle pubblicate)
+        run: node scripts/fetch-news.mjs ${{ github.event_name != 'push' && '--aggiorna' || '' }}
+        continue-on-error: true
+        timeout-minutes: 30
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with: {path: dist}

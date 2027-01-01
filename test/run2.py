@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     # aggiornamento automatico
     import pathlib
     p=page(pw,sw='allow');p.goto('http://127.0.0.1:8123/?test');p.wait_for_timeout(4000);f=pathlib.Path('dist/sw.js');a=pathlib.Path('dist/app.js');s,t=f.read_text(),a.read_text()
-    f.write_text(s.replace("const B='","const B='NUOVA"));a.write_text(t.replace('0.0.3','9.9.9'))
+    f.write_text(s.replace("const B='","const B='NUOVA"));a.write_text(t.replace('0.0.4','9.9.9'))
     with p.expect_navigation(timeout=20000):p.evaluate("navigator.serviceWorker.getRegistration().then(r=>{r.update()})")
     p.wait_for_timeout(2500);print('dopo aggiornamento:',p.evaluate("localStorage.getItem('v')"),p.inner_text('#toast'));f.write_text(s);a.write_text(t)
     # tutte le lingue

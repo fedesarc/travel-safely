@@ -49,7 +49,7 @@ async function get(url) {
   return r.text();
 }
 
-const SOURCES = {
+export const SOURCES = {
   async 'Google News'(name, lang) {
     const hl = lang === 'zh' ? 'zh-CN' : lang, gl = REGION[lang] || lang.toUpperCase();
     const q = `"${name}"${WORDS[lang] ? ` (${WORDS[lang]})` : ''} when:7d`;
@@ -68,7 +68,7 @@ const SOURCES = {
 };
 
 // Una settimana al massimo, più recenti prima, senza doppioni.
-const tidy = l => {
+export const tidy = l => {
   const seen = new Set(), min = Date.now() - 8 * 864e5;
   return l.filter(i => Date.parse(i.pubDate) > min && !seen.has(i.title) && seen.add(i.title))
     .sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate)).slice(0, 8);
