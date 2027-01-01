@@ -5,6 +5,7 @@ import zonesD from '../data/zones.json';
 import seedAdv from '../data/advisories.json';
 import airports from '../data/airports.json';
 import {lang} from './i18n.js';
+import {NEWS_SERVER} from './config.js';
 export const CATS=['pol','soc','nat','met','air','ter','hea','acc'];
 export const level=s=>s==null?0:s<20?1:s<40?2:s<60?3:s<80?4:5;
 let adv=seedAdv;
@@ -134,4 +135,6 @@ export function nearAirport(p,n=1,min=1){return airports.filter(a=>a[5]>=min&&Ma
 // ---------- notizie
 const WORDS={en:'danger OR accident OR protest OR storm OR crime OR fire OR closed',it:'incidente OR allerta OR sciopero OR maltempo OR incendio OR rapina OR chiusa',es:'accidente OR alerta OR huelga OR temporal OR incendio OR robo',fr:'accident OR alerte OR grève OR tempête OR incendie OR agression',de:'Unfall OR Warnung OR Streik OR Unwetter OR Brand OR Überfall',pt:'acidente OR alerta OR greve OR temporal OR incêndio OR assalto'};
 // il servizio limita le richieste: se rifiuta si riprova una volta dopo 20 secondi
-export async function news(name,linkOnly){const l=lang().slice(0,2),L=lang()==='zh'?'zh-CN':l,g={en:'US',zh:'CN',ar:'AE',hi:'IN',bn:'BD',ur:'PK',ja:'JP',ko:'KR',pt:'BR'}[l]||l.toUpperCase();const site=`https://news.google.com/search?q=${encodeURIComponent(name+' when:7d')}&hl=${L}&gl=${g}&ceid=${g}:${L}`;if(linkOnly)return site;const rss=`https://news.google.com/rss/search?q=${encodeURIComponent(`"${name}"${WORDS[l]?` (${WORDS[l]})`:''} when:7d`)}&hl=${L}&gl=${g}&ceid=${g}:${L}`;const ask=()=>getJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss),{ttl:1800,store:true,timeout:15000});let d;try{d=await ask()}catch{await new Promise(r=>setTimeout(r,20000));d=await ask()}if(d.status!=='ok')throw Error('news');return d.items.slice(0,8).map(i=>({t:i.title,u:i.link,d:i.pubDate})).sort((a,b)=>a.d<b.d?1:-1)}
+export async function news(name,linkOnly){const l=lang().slice(0,2),L=lang()==='zh'?'zh-CN':l,g={en:'US',zh:'CN',ar:'AE',hi:'IN',bn:'BD',ur:'PK',ja:'JP',ko:'KR',pt:'BR'}[l]||l.toUpperCase();const site=`https://news.google.com/search?q=${encodeURIComponent(name+' when:7d')}&hl=${L}&gl=${g}&ceid=${g}:${L}`;if(linkOnly)return site;const rss=`https://news.google.com/rss/search?q=${encodeURIComponent(`"${name}"${WORDS[l]?` (${WORDS[l]})`:''} when:7d`)}&hl=${L}&gl=${g}&ceid=${g}:${L}`;const out=d=>d.items.slice(0,8).map(i=>({t:i.title,u:i.link,d:i.pubDate})).sort((a,b)=>a.d<b.d?1:-1);
+ if(NEWS_SERVER)try{const d=await getJSON(`${NEWS_SERVER}/news?name=${encodeURIComponent(name.slice(0,80))}&lang=${l}`,{ttl:1800,store:true,timeout:28000});if(d.status==='ok')return out(d)}catch(e){console.warn('notizie',e.message)}
+ const ask=()=>getJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss),{ttl:1800,store:true,timeout:15000});let d;try{d=await ask()}catch{await new Promise(r=>setTimeout(r,20000));d=await ask()}if(d.status!=='ok')throw Error('news');return out(d)}
