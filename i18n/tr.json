@@ -259,5 +259,22 @@
  "l_slope": "30° üzeri eğimler",
  "l_radar": "Yağmur radarı",
  "l_danger": "Güncel tehlikeler",
- "l_ports": "Havalimanları ve limanlar"
+ "l_ports": "Havalimanları ve limanlar",
+ "f_alert": "Resmî uyarı, {a} düzeyi: {t}. Başlangıç {o}, bitiş {d}.",
+ "al_Yellow": "sarı",
+ "al_src": "resmî uyarılar",
+ "al_none": "Bu ülkenin resmî uyarıları bağlı değil: sivil savunmasına veya hava servisine bak.",
+ "al_clear": "Bu nokta için resmî uyarı bulunamadı (veri saati {t}).",
+ "w_wind": "kuvvetli rüzgâr",
+ "w_snow": "kar veya buz",
+ "w_storm": "gök gürültülü fırtına",
+ "w_fog": "sis veya toz",
+ "w_heat": "aşırı sıcak",
+ "w_cold": "aşırı soğuk",
+ "w_coast": "dalgalı deniz ve kıyı",
+ "w_aval": "çığ",
+ "w_rain": "şiddetli yağmur",
+ "w_tsu": "tsunami",
+ "w_hydro": "heyelan ve ani su baskını",
+ "w_other": "başka tehlike"
 }

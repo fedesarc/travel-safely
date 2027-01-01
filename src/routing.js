@@ -2,6 +2,7 @@
 import {dist,dest,bearing,greatCircle,lineLen,sample,simplify,decodePoly,countryAt,segDist} from './geo.js';
 import {getJSON} from './net.js';
 import {nearAirport,weather,marine,events,light,wxItems,seaItems,zones,level} from './risk.js';
+import {loadAlerts} from './alerts.js';
 import ports from '../data/ports.json';
 import net from '../data/searoutes.json';
 import {lang} from './i18n.js';
@@ -51,12 +52,12 @@ const ACCIDENT={foot:6,bike:16,moto:26,car:12,bus:6,train:3,boat:14,plane:3,heli
 // aggiunge un punto di controllo dove il percorso passa dentro l'area di un pericolo noto, anche se cade fra due campioni
 function dense(line,S,ev){const la=line.map(p=>p[0]),lo=line.map(p=>p[1]),b=[Math.min(...la),Math.min(...lo),Math.max(...la),Math.max(...lo)];const add=[];for(const[y,x,r,s]of[...ev.map(e=>[e.lat,e.lon,e.r,e.base]),...zones.map(z=>[z[1],z[2],z[3],z[5]])]){const m=r/111,mx=m/Math.max(.15,Math.cos(y*Math.PI/180));if(y<b[0]-m||y>b[2]+m||x<b[1]-mx||x>b[3]+mx||s<20)continue;let bd=1e9,bi=0;for(let i=0;i<line.length;i++){const d=dist([y,x],line[i]);if(d<bd){bd=d;bi=i}}if(bd<r&&!S.some(q=>dist(q.p,line[bi])<r*.15))add.push({i:Math.max(1,bi),p:line[bi],w:s*(1-.75*bd/r)})}
  add.sort((x,y)=>y.w-x.w);const pick=add.slice(0,10);if(!pick.length)return S;const cum=[0];for(let i=1;i<line.length;i++)cum.push(cum[i-1]+dist(line[i-1],line[i]));return[...S,...pick.map(a=>({p:a.p,i:a.i,km:cum[a.i]}))].sort((x,y)=>x.km-y.km)}
-export async function routeRisk(r){const line=simplify(r.legs.flatMap(l=>l.line),1500),L=lineLen(line)||.01,n=Math.max(2,Math.min(16,Math.ceil(L/6)));let S=sample(line,n);const ev=await events();if(!r.legs.every(l=>l.mode==='plane'))S=dense(line,S,ev.list);let wx=[],mr=[];const main=r.legs.map(l=>l.mode);
+export async function routeRisk(r){const line=simplify(r.legs.flatMap(l=>l.line),1500),L=lineLen(line)||.01,n=Math.max(2,Math.min(16,Math.ceil(L/6)));let S=sample(line,n);const ev=await events();if(!r.legs.every(l=>l.mode==='plane'))S=dense(line,S,ev.list);let wx=[],mr=[];await loadAlerts().catch(()=>{});const main=r.legs.map(l=>l.mode);
  const pts=S.map(s=>s.p);try{wx=await weather(pts)}catch{}const cc=pts.map(p=>countryAt(...p));const boat=main.includes('boat');if(boat){const si=pts.map((p,i)=>cc[i]?-1:i).filter(i=>i>=0);if(si.length)try{const m=await marine(si.map(i=>pts[i]));si.forEach((i,k)=>mr[i]=m[k])}catch{}}
  // in quota si sorvola: contano partenza, arrivo e spazi aerei, non il meteo al suolo
  let acc=0;const span=r.legs.map(l=>{const s=[acc,acc+l.km];acc+=l.km;return{m:l.mode,s}});const tot=acc||1;
  const at=km=>(span.find(x=>km/L*tot<=x.s[1]+.01)||span[span.length-1]).m;
- const nodes=S.map((s,i)=>{const m=at(s.km),fly=m==='plane';const x=light(s.p,cc[i],fly?null:wx[i],fly?[]:ev.list,mr[i]?seaItems(mr[i]):null);const its=fly?x.items.filter(k=>k.c==='pol'&&/f_(us|ca)$/.test(k.k)).map(k=>({...k,s:k.s*.5})):x.items;let sc=fly?Math.max(0,...its.map(k=>k.s)):x.score;
+ const nodes=S.map((s,i)=>{const m=at(s.km),fly=m==='plane';const x=light(s.p,cc[i],fly?null:wx[i],fly?[]:ev.list,mr[i]?seaItems(mr[i]):null,!fly);const its=fly?x.items.filter(k=>k.c==='pol'&&/f_(us|ca)$/.test(k.k)).map(k=>({...k,s:k.s*.5})):x.items;let sc=fly?Math.max(0,...its.map(k=>k.s)):x.score;
   if(/bike|moto|foot/.test(m))sc+=its.filter(k=>/f_(wind|ice|storm|snow|hot|cold)$/.test(k.k)).reduce((a,k)=>a+k.s*.12,0);if(/boat|heli/.test(m))sc+=its.filter(k=>/f_(wind|waves|storm|fog)$/.test(k.k)).reduce((a,k)=>a+k.s*.15,0);return{...s,cc:cc[i],items:its,mode:m,score:Math.min(100,Math.round(sc))}});
  const mx=Math.max(...nodes.map(x=>x.score)),av=nodes.reduce((a,x)=>a+x.score,0)/nodes.length,ac=Math.max(...main.map(m=>ACCIDENT[m]||5));const score=Math.round(Math.min(100,.55*mx+.45*av+ac*(1-mx/130)));
  const h=new Map();nodes.forEach(x=>x.items.forEach(i=>{if(i.s<20)return;const key=i.id||i.k+(i.p?.t||'')+(i.c==='pol'||i.c==='soc'?x.cc:Math.floor(i.s/25));const o=h.get(key);if(!o||o.s<i.s)h.set(key,{...i,cc:x.cc,km:x.km})}));

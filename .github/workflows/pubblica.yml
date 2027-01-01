@@ -1,8 +1,11 @@
 name: Costruisci e pubblica
 on:
   push: {branches: [main]}
-  schedule: [{cron: '17 */6 * * *'}]   # avvisi dei governi rinnovati ogni 6 ore
+  schedule:
+    - cron: '7,37 * * * *'   # allerte ufficiali e avvisi dei governi
+    - cron: '22 */6 * * *'   # anche le notizie di ogni paese
   workflow_dispatch:
+    inputs: {notizie: {type: boolean, default: false, description: Raccogli anche le notizie}}
 permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: pages, cancel-in-progress: false}
 jobs:
@@ -15,8 +18,14 @@ jobs:
         with: {node-version: 22, cache: npm}
       - run: npm ci
       - run: npm run data
+      - uses: actions/cache@v4
+        with: {path: .cache/emma-*.json, key: emma-2026_11_13}
+      - name: Allerte ufficiali
+        run: node scripts/fetch-alerts.mjs
+        continue-on-error: true
+        timeout-minutes: 10
       - name: Notizie per paese (raccolta completa solo a orario, altrimenti si riusano quelle pubblicate)
-        run: node scripts/fetch-news.mjs ${{ github.event_name != 'push' && '--aggiorna' || '' }}
+        run: node scripts/fetch-news.mjs ${{ (github.event.schedule == '22 */6 * * *' || inputs.notizie) && '--aggiorna' || '' }}
         continue-on-error: true
         timeout-minutes: 30
       - run: npm run build

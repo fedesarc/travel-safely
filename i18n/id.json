@@ -259,5 +259,22 @@
  "l_slope": "Lereng di atas 30°",
  "l_radar": "Radar hujan",
  "l_danger": "Bahaya saat ini",
- "l_ports": "Bandara dan pelabuhan"
+ "l_ports": "Bandara dan pelabuhan",
+ "f_alert": "Peringatan resmi, tingkat {a}: {t}. Dari {o} sampai {d}.",
+ "al_Yellow": "kuning",
+ "al_src": "peringatan resmi",
+ "al_none": "Peringatan resmi negara ini belum terhubung: periksa badan bencana atau layanan cuacanya.",
+ "al_clear": "Tidak ada peringatan resmi untuk titik ini (data pukul {t}).",
+ "w_wind": "angin kencang",
+ "w_snow": "salju atau es",
+ "w_storm": "badai petir",
+ "w_fog": "kabut atau debu",
+ "w_heat": "panas ekstrem",
+ "w_cold": "dingin ekstrem",
+ "w_coast": "laut dan pantai bergelombang",
+ "w_aval": "longsoran salju",
+ "w_rain": "hujan lebat",
+ "w_tsu": "tsunami",
+ "w_hydro": "tanah longsor dan banjir bandang",
+ "w_other": "bahaya lain"
 }

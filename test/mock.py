@@ -21,7 +21,7 @@ def enc(pts):
             while d>=32:o+=chr((32|(d&31))+63);d>>=5
             o+=chr(d+63)
     return o
-fail=set()
+fail=set();ALERTS=None
 UK=lambda st:{"public_updated_at":"2026-12-20T10:00:00Z","details":{"alert_status":st,"change_description":"x","parts":[
  {"slug":"warnings-and-insurance","title":"W","body":"<h2>Areas where FCDO advises against travel</h2><p>FCDO advises against all travel to:</p><ul><li>the A4 road between Teramo and Pescara</li><li>within 10km of the border in Abruzzo</li></ul>"},
  {"slug":"entry-requirements","title":"E","body":"<h2>Visa requirements</h2><p>You can travel without a visa to the Schengen area for up to 90 days in any 180-day period.</p><h2>x</h2>"},
@@ -29,6 +29,7 @@ UK=lambda st:{"public_updated_at":"2026-12-20T10:00:00Z","details":{"alert_statu
  {"slug":"health","title":"H","body":"<p>There is a risk of tick-borne diseases, rabies and altitude sickness in some parts of the country.</p>"}]}}
 def handle(r):
     u=r.request.url;h=U.urlparse(u).netloc;q=U.parse_qs(U.urlparse(u).query)
+    if 'data/alerts.json' in u and ALERTS is not None:return r.fulfill(status=200,headers={'content-type':'application/json'},body=json.dumps(ALERTS))
     if h.startswith('127.0.0.1'):return r.continue_()
     J=lambda d,s=200:r.fulfill(status=s,headers={'access-control-allow-origin':'*','content-type':'application/json'},body=json.dumps(d))
     I=lambda b:r.fulfill(status=200,headers={'access-control-allow-origin':'*','content-type':'image/png'},body=b)

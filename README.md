@@ -27,6 +27,14 @@ Sono 16, un file ciascuna in `i18n/`. **Ogni testo nuovo o modificato va aggiorn
 - `npm run data` rinnova gli avvisi dei governi
 - `python3 test/run.py` prova l'interfaccia con fonti simulate
 
+## Allerte ufficiali e notizie
+
+`.github/workflows/pubblica.yml` raccoglie circa ogni 30 minuti le allerte ufficiali (Protezione Civile, MeteoAlarm, OMM) e ogni 6 ore le notizie di ogni paese. GitHub può ritardare gli orari e sospende le raccolte programmate dopo 60 giorni senza modifiche al repository: in quel caso si riattivano dalla scheda Actions. L'app segnala da sola le allerte più vecchie di 3 ore.
+
+Una volta all'anno controlla se MeteoAlarm ha pubblicato nuovi confini delle zone (`EMMA` in `scripts/fetch-alerts.mjs`).
+
+Prove: `node test/alerts.mjs`, `node test/server.mjs`, `python3 test/run3.py`.
+
 ## Come nasce il punteggio
 
 Ogni motivo di pericolo ha un punteggio da 0 a 100 ed entra in una di otto categorie. La categoria vale il suo motivo peggiore, più una piccola quota per gli altri. Il totale parte dalla categoria peggiore e sale con le successive. Sotto il 50% di fonti attive non viene dato nessun giudizio. Soglie e pesi sono in `src/risk.js`: sono scelte progettuali, non uno standard ufficiale.

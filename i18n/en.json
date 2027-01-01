@@ -259,5 +259,22 @@
  "l_slope": "Slopes over 30°",
  "l_radar": "Rain radar",
  "l_danger": "Current dangers",
- "l_ports": "Airports and ports"
+ "l_ports": "Airports and ports",
+ "f_alert": "Official alert, level {a}: {t}. From {o} to {d}.",
+ "al_Yellow": "yellow",
+ "al_src": "official alerts",
+ "al_none": "This country's official alerts are not connected: check its civil protection or weather service.",
+ "al_clear": "No official alert found for this point (data from {t}).",
+ "w_wind": "strong wind",
+ "w_snow": "snow or ice",
+ "w_storm": "thunderstorms",
+ "w_fog": "fog or dust",
+ "w_heat": "extreme heat",
+ "w_cold": "extreme cold",
+ "w_coast": "rough sea and coast",
+ "w_aval": "avalanches",
+ "w_rain": "heavy rain",
+ "w_tsu": "tsunami",
+ "w_hydro": "landslides and streams in flood",
+ "w_other": "other danger"
 }

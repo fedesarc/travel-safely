@@ -259,5 +259,22 @@
  "l_slope": "Pendientes de más de 30°",
  "l_radar": "Radar de lluvia",
  "l_danger": "Peligros actuales",
- "l_ports": "Aeropuertos y puertos"
+ "l_ports": "Aeropuertos y puertos",
+ "f_alert": "Alerta oficial, nivel {a}: {t}. De {o} a {d}.",
+ "al_Yellow": "amarillo",
+ "al_src": "alertas oficiales",
+ "al_none": "Las alertas oficiales de este país no están conectadas: consulta su protección civil o servicio meteorológico.",
+ "al_clear": "No se encontró ninguna alerta oficial para este punto (datos de las {t}).",
+ "w_wind": "viento fuerte",
+ "w_snow": "nieve o hielo",
+ "w_storm": "tormentas",
+ "w_fog": "niebla o polvo",
+ "w_heat": "calor extremo",
+ "w_cold": "frío extremo",
+ "w_coast": "mar y costa agitados",
+ "w_aval": "avalanchas",
+ "w_rain": "lluvias intensas",
+ "w_tsu": "tsunami",
+ "w_hydro": "deslizamientos y crecidas de arroyos",
+ "w_other": "otro peligro"
 }
