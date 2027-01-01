@@ -1,4 +1,4 @@
-# Travel Safely 0.0.1
+# Travel Safely
 
 Navigatore 2D che valuta la pericolosità di qualsiasi punto della Terra, anche in mare aperto, e confronta i mezzi per arrivarci.
 

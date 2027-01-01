@@ -61,7 +61,9 @@ export async function routeRisk(r){const line=simplify(r.legs.flatMap(l=>l.line)
  const mx=Math.max(...nodes.map(x=>x.score)),av=nodes.reduce((a,x)=>a+x.score,0)/nodes.length,ac=Math.max(...main.map(m=>ACCIDENT[m]||5));const score=Math.round(Math.min(100,.55*mx+.45*av+ac*(1-mx/130)));
  const h=new Map();nodes.forEach(x=>x.items.forEach(i=>{if(i.s<20)return;const key=i.id||i.k+(i.p?.t||'')+(i.c==='pol'||i.c==='soc'?x.cc:Math.floor(i.s/25));const o=h.get(key);if(!o||o.s<i.s)h.set(key,{...i,cc:x.cc,km:x.km})}));
  return{score,nodes,hazards:[...h.values()].sort((a,b)=>b.s-a.s),countries:[...new Set(cc.filter(Boolean))],line,wxOK:wx.length>0}}
-export function pick(list){const o=list.filter(x=>x.ok&&x.risk);if(!o.length)return null;const pen={foot:0,bike:2,moto:6,car:0,bus:3,train:-3,boat:12,plane:2,heli:20};const cost=x=>{let c=x.risk.score*1.0+11*Math.log2(1+x.h)+pen[x.mode];if(x.mode==='foot'&&x.h>2)c+=x.h*4;if(x.mode==='bike'&&x.h>3)c+=x.h*3;if((x.mode==='car'||x.mode==='moto')&&x.h>10)c+=(x.h-10)*1.5;return c};return o.sort((a,b)=>cost(a)-cost(b))[0]}
+export function pick(list){const o=list.filter(x=>x.ok&&x.risk);if(!o.length)return null;const pen={foot:0,bike:2,moto:6,car:0,bus:3,train:-3,boat:12,plane:2,heli:20};const ground=Math.min(...o.filter(x=>/car|moto|train|bus/.test(x.mode)).map(x=>x.h),1e9);
+ // volare non conviene se via terra si arriva prima
+ const cost=x=>{let c=x.risk.score+16*Math.log2(1+x.h)+pen[x.mode];if(/plane|heli/.test(x.mode)&&ground<=x.h*1.3)c+=30;if(x.mode==='foot'&&x.h>2)c+=x.h*4;if(x.mode==='bike'&&x.h>3)c+=x.h*3;if((x.mode==='car'||x.mode==='moto')&&x.h>10)c+=(x.h-10)*1.5;return c};return o.sort((a,b)=>cost(a)-cost(b))[0]}
 // ---- variazioni: alternative del navigatore + punti di passaggio fuori dall'area di pericolo
 export async function safer(mode,a,b,base){if(!COST[mode]||!base.ok)return null;const c=[...(base.alts||[])];
  const sp=[];for(const h of base.risk.hazards){if(!h.at||h.s<28)continue;const r=h.at.r||40;if(r>150)continue;const ctr=[h.at.lat,h.at.lon];if(dist(ctr,a.p)<r||dist(ctr,b.p)<r)continue;sp.push({ctr,r,s:h.s})}
