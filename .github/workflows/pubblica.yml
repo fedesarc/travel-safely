@@ -18,7 +18,7 @@ jobs:
         with: {node-version: 22, cache: npm}
       - run: npm ci
       - name: Prove dei raccoglitori
-        run: node test/alerts.mjs && node test/signals.mjs && node test/server.mjs
+        run: node test/score.mjs && node test/alerts.mjs && node test/signals.mjs && node test/server.mjs
         if: github.event_name == 'push'
       - run: npm run data
       - uses: actions/cache@v4

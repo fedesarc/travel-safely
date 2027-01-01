@@ -37,7 +37,7 @@ Prove: `node test/alerts.mjs`, `node test/server.mjs`, `python3 test/run3.py`.
 
 ## Come nasce il punteggio
 
-Ogni motivo di pericolo ha un punteggio da 0 a 100 ed entra in una di otto categorie. La categoria vale il suo motivo peggiore, più una piccola quota per gli altri. Il totale parte dalla categoria peggiore e sale con le successive. Sotto il 50% di fonti attive non viene dato nessun giudizio. Soglie e pesi sono in `src/risk.js`: sono scelte progettuali, non uno standard ufficiale.
+Ogni motivo di pericolo ha un punteggio da 0 a 100 ed entra in una di otto categorie. La categoria vale il suo motivo peggiore, più una piccola quota per gli altri. Il meteo conta il 60%, e torna a peso pieno quando è estremo o riguarda il mare (`weigh`). Il totale parte dalla categoria peggiore e sale con le successive. Sotto il 50% di fonti attive non viene dato nessun giudizio. Soglie e pesi sono in `src/risk.js`: sono scelte progettuali, non uno standard ufficiale.
 
 ## Limiti d'uso delle fonti
 

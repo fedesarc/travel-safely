@@ -107,7 +107,10 @@ export async function osm(lat,lon,sea){const a=`${lat.toFixed(5)},${lon.toFixed(
  if(!el.some(e=>!e.tags&&e.type==='way'))A('acc','f_noroad',{km:3},46);
  return{items:o,hosp:hs?{name:hs.tags.name||'',km:D(hs),phone:hs.tags.phone||hs.tags['contact:phone'],p:hs.center?[hs.center.lat,hs.center.lon]:[hs.lat,hs.lon]}:null}}
 // ---------- combinazione
-export function combine(items){const cats={};for(const c of CATS){const l=items.filter(i=>i.c===c).sort((a,b)=>b.s-a.s);let s=l.length?l[0].s:0;
+// Il meteo passa in fretta e si può evitare aspettando: nel giudizio conta il 60%.
+// Torna a peso pieno quando è estremo (da 60 a 85 cresce gradualmente) e per onde, correnti e acqua fredda.
+export const weigh=i=>{if(i.c!=='met'||/^f_(waves|seacold|current)$/.test(i.k)||i.z==='sea')return i.s;return i.s*(.6+.4*Math.max(0,Math.min(1,(i.s-60)/25)))};
+export function combine(raw){const items=raw.map(i=>({...i,s:weigh(i)})),cats={};for(const c of CATS){const l=items.filter(i=>i.c===c).sort((a,b)=>b.s-a.s);let s=l.length?l[0].s:0;
   if(c==='pol'){const g=l.filter(i=>/^f_(us|ca|uk_all|uk_ess|uk_parts|uk_named)$/.test(i.k)).map(i=>i.s),o=l.filter(i=>!/^f_(us|ca|uk_)/.test(i.k))[0]?.s||0;const gov=g.length?.6*Math.max(...g)+.4*g.reduce((a,b)=>a+b)/g.length:0;s=Math.max(gov,o)}
   const rest=l.slice(1).reduce((a,i)=>a+i.s,0);s=Math.min(100,s+(100-s)*Math.min(.2,rest/900));cats[c]=Math.round(s)}
  const v=Object.values(cats).sort((a,b)=>b-a);let t=v[0];[.22,.12,.07].forEach((w,i)=>{t+=(100-t)*w*(v[i+1]||0)/100});return{cats,score:Math.round(Math.min(100,t))}}

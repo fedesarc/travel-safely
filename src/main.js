@@ -1,5 +1,5 @@
 import {T,D,NAMES,lang,setLang,detect,num,country} from './i18n.js';
-import {assess,initData,events,eventList,level,CATS,news,countryNews,light,weather} from './risk.js';
+import {assess,initData,events,eventList,level,CATS,weigh,news,countryNews,light,weather} from './risk.js';
 import {loadAlerts} from './alerts.js';
 import {loadSignals} from './signals.js';
 import {dist,parseCoords,dms,countryAt,wrapLon} from './geo.js';
@@ -36,7 +36,7 @@ const quote=(t,u)=>`<blockquote lang="en" dir="ltr"><span>${h(t)}</span> <button
 function newsHTML(A){if(A.news===undefined)return'';return`<h2>${h(T('news'))}${A.newsFor?' – '+h(country(A.newsFor)):''}</h2>`+(A.news?.length?A.news.map(n=>`<p><a href="${url(n.u)}" target="_blank" rel="noopener">${h(n.t)}</a><br><span class="mut">${h(new Date(/Z$/.test(n.d)?n.d:n.d.replace(' ','T')+'Z').toLocaleString(lang(),{dateStyle:'medium',timeStyle:'short'}))}</span></p>`).join(''):A.news?`<p class="mut">${h(T('news_none'))}</p>`:`<div class="note">${h(T('missing',{s:'Google News'}))}</div>`)+(A.newsUrl?`<p><a href="${url(A.newsUrl)}" target="_blank" rel="noopener">${h(T('open_news'))}</a></p>`:'')}
 function srcHTML(A){const e=Object.entries(A.src),ok=e.filter(x=>x[1]).length,bad=e.filter(x=>!x[1]).map(x=>x[0]);if(!A.done)return`<div class="load" role="progressbar" aria-label="${h(T('loading'))}"><i style="width:${Math.min(95,8+ok*10)}%"></i></div><p class="mut">${h(T('loading'))}</p>`;return`<p class="mut">${h(T('sources',{a:ok,b:e.length}))}. ${h(T('updated',{t:time(A.t)}))} <button class="lk" data-a="refresh">${h(T('retry'))}</button></p>${bad.length?`<div class="note">${h(T('missing',{s:bad.map(x=>x[0]==='@'?T(x.slice(1)):x).join(', ')}))}</div>`:''}${A.cov===false?`<div class="note">${h(T('al_none'))}</div>`:A.alerts===0&&A.src['@al_src']&&A.cov?`<p class="mut">${h(T('al_clear',{t:time(A.alertsT)}))}</p>`:''}`}
 function placeView(){const A=S.cur;if(!A)return`<h1>Travel Safely</h1><p>${h(T('hint'))}</p><div class="row"><button class="btn" data-a="locate">${I('locate')}${h(T('my_position'))}</button></div><p class="mut">${h(T('disclaimer'))}</p>`;
- const lv=level(A.score),top=[...A.items].sort((a,b)=>b.s-a.s).filter(i=>i.s>=10);
+ const lv=level(A.score),top=[...A.items].sort((a,b)=>weigh(b)-weigh(a)).filter(i=>i.s>=10);
  let o=`<h1>${h(nameOf(A))}</h1><p class="sub">${h(subOf(A))}</p>`;
  if(A.done&&A.score==null)o+=`<div class="note">${h(T('too_few'))}</div>`;else if(A.score!=null&&(A.done||Object.keys(A.src).length>3))o+=`<div class="verdict L${lv}">${rose(A)}<div><div class="lv">${h(T('lv'+lv))}</div><div class="n"><span>${h(T('risk'))}</span><b>${A.score}/100</b><span>${h(T('safety'))}</span><b>${100-A.score}/100</b></div></div></div><p class="adv">${h(T('adv'+lv))}</p>`;
  o+=srcHTML(A)+`<div class="row"><button class="btn" data-a="add">${I('plus')}${h(T('add_stop'))}</button></div>`;
