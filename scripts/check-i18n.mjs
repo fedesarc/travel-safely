@@ -1,0 +1,5 @@
+// Blocca la build se a una lingua manca un testo, ne ha uno in più o ha segnaposto diversi dall'inglese.
+import fs from 'fs';const d=new URL('../i18n/',import.meta.url).pathname,R=f=>JSON.parse(fs.readFileSync(d+f));const en=R('en.json'),ph=s=>(s.match(/\{\w+\}/g)||[]).sort().join();let bad=[];const fl=fs.readdirSync(d).filter(f=>f.endsWith('.json'));
+for(const f of fl){const o=R(f);for(const k in en)if(!o[k])bad.push(`${f}: manca ${k}`);else if(ph(o[k])!==ph(en[k]))bad.push(`${f}: segnaposto diversi in ${k}`);for(const k in o)if(!(k in en))bad.push(`${f}: di troppo ${k}`)}
+const src=fs.readdirSync(d+'../src').filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(d+'../src/'+f,'utf8')).join('\n');for(const m of src.matchAll(/\bT\('(\w+)'[,)]|[{,]k:'(f_\w+|leg_\w+)'|\bno\('(\w+)'\)|\bA\((?:'\w+',)?'(f_\w+)'/g)){const k=m[1]||m[2]||m[3]||m[4];if(!(k in en)&&k!=='f_zone')bad.push('nel codice ma non tradotto: '+k)}
+if(bad.length){console.error(bad.join('\n'));process.exit(1)}console.log(`Lingue: ${fl.length}, testi: ${Object.keys(en).length}, tutto allineato`);

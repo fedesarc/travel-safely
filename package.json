@@ -1,0 +1,24 @@
+{
+ "name": "travel-safely",
+ "version": "0.0.1",
+ "description": "Navigatore dei rischi di viaggio",
+ "scripts": {
+  "build": "node scripts/build.mjs",
+  "check": "node scripts/check-i18n.mjs",
+  "data": "node scripts/fetch-data.mjs"
+ },
+ "license": "ISC",
+ "dependencies": {
+  "@fontsource/b612": "^6.0.1",
+  "esbuild": "^0.28.2",
+  "lucide-static": "^1.98.0",
+  "maplibre-contour": "^0.2.0",
+  "maplibre-gl": "^5.24.2",
+  "searoute-js": "^0.1.0",
+  "topojson-client": "^3.1.0",
+  "world-atlas": "^2.0.2",
+  "world-countries": "^5.1.0"
+ },
+ "private": true,
+ "type": "module"
+}
