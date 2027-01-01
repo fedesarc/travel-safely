@@ -1,5 +1,5 @@
 // Prova del raccoglitore di allerte: node test/alerts.mjs
-import assert from 'assert';import {parseCAP,kind,slim} from '../scripts/fetch-alerts.mjs';
+import assert from 'assert';import {parseCAP,kind,slim,wmo,A} from '../scripts/fetch-alerts.mjs';
 const cap=(x,h='')=>`<?xml version="1.0"?><cap:alert xmlns:cap="urn"><cap:status>Actual</cap:status><cap:msgType>Alert</cap:msgType><cap:sent>2027-01-01T10:00:00Z</cap:sent>${h}${x}</cap:alert>`;
 const info=(l,e,a)=>`<cap:info><cap:language>${l}</cap:language><cap:event>${e}</cap:event><cap:headline>${e} &amp; co</cap:headline><cap:onset>2027-01-01T12:00:00Z</cap:onset><cap:senderName>Servizio</cap:senderName><cap:area><cap:areaDesc>Zona</cap:areaDesc>${a}</cap:area></cap:info>`;
 let c=parseCAP(cap(info('ru','Ветер','<cap:polygon>1,2 1,3 2,3 1,2</cap:polygon>')+info('en-GB','Wind','<cap:polygon>10.5,20 10.5,21 11.5,21 10.5,20</cap:polygon>')));
@@ -7,4 +7,10 @@ assert.equal(c.head,'Wind & co');assert(c.en);assert.deepEqual(c.rings[0][0],[20
 c=parseCAP(cap(info('en','Quake','<cap:circle>10,20 50</cap:circle>')));assert.equal(c.rings[0].length,25);assert(Math.abs(c.rings[0][0][0]-20.457)<.01);
 assert.equal(parseCAP('<alert><status>Test</status><msgType>Alert</msgType><info></info></alert>'),null);assert.equal(parseCAP('<alert><status>Actual</status><msgType>Cancel</msgType><info></info></alert>'),null);
 for(const[t,k]of Object.entries({'TORMENTAS FUERTES':'storm','Flash flood watch':'flood','HeavySnow Advisory':'snow','Strong winds and high seas':'coast','VENT VIOLENT':'wind','Hujan Lebat dan Petir':'storm','Fire Danger Warning':'fire','freezing rain':'snow','Fog':'fog','Altas Temperaturas Extremas':'heat','Yellow Rain Warning':'rain','Tropical Storm':'TC','Tsunami Warning':'tsu','gale-force gusts':'wind','Danger of road icing':'snow','صقيع':'snow','Xyz':'other','Price notice':'other'}))assert.equal(kind(t),k,t+' -> '+kind(t));
-const s=slim([[[1,1],[1.001,1],[1.001,1.001],[1,1]]]);assert.equal(s[0].length,5,'zone minuscole restano visibili');console.log('allerte: tutto ok');
+const s=slim([[[1,1],[1.001,1],[1.001,1.001],[1,1]]]);assert.equal(s[0].length,5,'zone minuscole restano visibili');
+// raccolta mondiale con rete simulata: lo stesso messaggio compare tre volte e una copia è già pubblicata due volte
+const f=h=>new Date(Date.now()+h*36e5).toISOString().slice(0,19).replace('T',' '),it=(w,mid='1',s=3)=>({capURL:w,mid,s,event:'Wind',headline:'Wind',sent:f(-1),expires:f(9),areaDesc:'X'});
+const poly='<cap:polygon>10.5,20 10.5,21 11.5,21 10.5,20</cap:polygon>',pa={t:'wind',l:2,o:1,x:Date.now()/1000+9999,c:'KZ',n:'N',h:'h',w:'b.xml',g:0};let letti=[];
+globalThis.fetch=async u=>{const J=d=>new Response(JSON.stringify(d));if(u.includes('wmo_all'))return J({lastUpdated:f(0),items:[it('a.xml'),it('a.xml'),it('a.xml'),it('b.xml'),it('b.xml'),it('c.xml','2')]});if(u.includes('wmo_member'))return J([{members:[{mid:'1',code:'KAZ'},{mid:'2',code:'ITA'}]}]);if(u.includes('sources.json'))return J({sources:[{source:{authorityCountry:'kz',capAlertFeedStatus:'operating'}}]});if(u.includes('alerts.json'))return J({geo:[[[[20,10],[21,10],[21,11],[20,10]]]],a:[pa,pa]});letti.push(u);return new Response(cap(info('en','Wind',poly)))};
+await wmo(new Set(['IT']));assert.equal(letti.length,1,'un solo scaricamento');assert.equal(A.length,2,'nessun doppione: '+A.length);assert(A.every(a=>a.c==='KZ'&&a.g!=null));
+console.log('allerte: tutto ok');
