@@ -23,7 +23,7 @@ def enc(pts):
     return o
 fail=set()
 UK=lambda st:{"public_updated_at":"2026-12-20T10:00:00Z","details":{"alert_status":st,"change_description":"x","parts":[
- {"slug":"warnings-and-insurance","title":"W","body":"<h2>Areas where FCDO advises against travel</h2><p>FCDO advises against all travel to:</p><ul><li>within 10km of the border in Abruzzo</li></ul>"},
+ {"slug":"warnings-and-insurance","title":"W","body":"<h2>Areas where FCDO advises against travel</h2><p>FCDO advises against all travel to:</p><ul><li>the A4 road between Teramo and Pescara</li><li>within 10km of the border in Abruzzo</li></ul>"},
  {"slug":"entry-requirements","title":"E","body":"<h2>Visa requirements</h2><p>You can travel without a visa to the Schengen area for up to 90 days in any 180-day period.</p><h2>x</h2>"},
  {"slug":"safety-and-security","title":"S","body":"<h2>Terrorism</h2><p>Terrorists are likely to try to carry out attacks in Italy.</p><h2>Crime</h2><p>Be careful with your belongings: pickpockets are common in tourist areas and on public transport.</p><h2>Laws and cultural differences</h2><p>You may be fined if you sit on monuments or drink alcohol near tourist sites.</p><p>Same-sex relationships are legal and LGBT+ travellers are generally well received in cities.</p><p>Italy has many active volcanoes and earthquakes are common in the Apennines.</p><script>window.__xss=1</script>"},
  {"slug":"health","title":"H","body":"<p>There is a risk of tick-borne diseases, rabies and altitude sickness in some parts of the country.</p>"}]}}

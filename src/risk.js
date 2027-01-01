@@ -42,6 +42,7 @@ function ukItems(uk,names){const o=[],n='UK FCDO',u=uk.u,s=uk.status.join(' ');
  for(const t of uk.topics)if(t.c)o.push({c:t.c,k:'f_topic',p:{t:'@t_'+t.id},s:t.s,n,u:t.u,q:t.t});return o}
 function regionHit(uk,names){const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');for(const p of uk.parts){if(p.slug!=='warnings-and-insurance')continue;let ctx='';for(const e of p.doc.body.querySelectorAll('p,li,h2,h3,h4')){const t=clean(e);if(/advises against all/i.test(t))ctx=t;else if(/^(H|P)/.test(e.tagName))ctx='';if(!ctx)continue;
  // si ignorano le parentesi (nomi di strade) e le eccezioni: "tranne la città di..."
+ if(/\b(roads?|highways?|routes?|motorways?|railways?|[AB]\d{1,3})\b.*\b(between|from|to|via)\b/i.test(t))continue; // la città è solo un estremo di una strada a rischio
  const bare=t.replace(/\([^)]*\)/g,' ').replace(/\b(except|excluding|apart from|other than)\b.*$/i,' ');for(const nm of names)if(nm.length>3&&new RegExp('\\b'+esc(nm)+'\\b(?! (road|highway|border))','i').test(bare))return{name:nm,all:!/all but essential/i.test(ctx),q:(ctx===t?t:ctx+' '+t).slice(0,420)}}}return null}
 // ---------- eventi in corso nel mondo
 let evCache={t:0,list:[],ok:{}};

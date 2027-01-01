@@ -10,4 +10,6 @@ fs.writeFileSync('dist/manifest.webmanifest',JSON.stringify({id:'./',name:'Trave
 const files=['./','app.js','app.css','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','fonts/b612-latin-400-normal.woff2','fonts/b612-latin-700-normal.woff2','data/advisories.json'];
 const hash=crypto.createHash('sha256');for(const f of files.slice(1))if(f!=='data/advisories.json')hash.update(fs.readFileSync('dist/'+f));const B=V+'-'+hash.digest('hex').slice(0,10);
 fs.writeFileSync('dist/sw.js',fs.readFileSync('src/sw.js','utf8').replace('__BUILD__',B).replace('__FILES__',JSON.stringify(files)));fs.writeFileSync('dist/version.json',JSON.stringify({version:V,build:B}));fs.writeFileSync('dist/.nojekyll','');
+// indirizzi diversi a ogni versione: niente copie vecchie dalla cache del browser
+fs.writeFileSync('dist/index.html',fs.readFileSync('dist/index.html','utf8').replace('"app.css"',`"app.css?${B}"`).replace('"app.js"',`"app.js?${B}"`));
 console.log('Travel Safely',B,(fs.statSync('dist/app.js').size/1e6).toFixed(1)+' MB');
