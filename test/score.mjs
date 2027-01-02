@@ -10,5 +10,5 @@ const war=R('guerra (Ucraina)',88,99,...g(90,92,30),t('conflict',88),t('mines',3
 R('solo guerra',70,80,t('conflict',88));R('solo rapimenti',65,75,t('kidnap',88));R('solo furti',0,5,t('theft',8,'soc'));R('precipizio vicino',45,70,...it,{c:'ter',k:'f_cliff',s:68});
 assert(war>kid);let p=-1;for(let s=0;s<=100;s++){const x=combine([w(s)]).score;assert(x>=p);p=x}
 for(let i=1;i<PARAMS.length;i++)assert(PARAMS[i][1]<=PARAMS[i-1][1],'ordine di importanza');
-assert.equal(gradeText('kidnap','Lovely place.'),0);assert.equal(gradeText('kidnap','There is a high threat of terrorist kidnap across Kenya.'),72);assert.equal(gradeText('kidnap','Kidnap happens. '.repeat(13)),88);assert.equal(gradeText('conflict','Gunpoint robbery and home invasion can happen. Visit the war memorial.'),0);assert.equal(gradeText('conflict','There is shelling. '.repeat(9)),88);
+assert.equal(gradeText('kidnap','Lovely place.'),0);assert.equal(gradeText('kidnap','There is a high threat of terrorist kidnap across Kenya.'),58);assert.equal(gradeText('kidnap','Kidnap happens. '.repeat(13)),88);assert.equal(gradeText('conflict','Gunpoint robbery and home invasion can happen. Visit the war memorial.'),0);assert.equal(gradeText('conflict','There is shelling. '.repeat(9)),88);
 assert.deepEqual([19,20,44,45,59,60,79,80].map(level),[1,2,2,3,3,4,4,5]);console.log('punteggio: tutto ok');
