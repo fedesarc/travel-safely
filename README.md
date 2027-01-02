@@ -42,7 +42,7 @@ Si parte da 100 e ogni parametro di `PARAMS` in `src/risk.js` toglie punti fino 
 
 ## Vista 3D
 
-Pulsante 2D/3D sulla mappa. Rilievo da Terrain Tiles (AWS), palazzi da OpenStreetMap via OpenFreeMap: dove manca l'altezza reale è stimata. In "Dal vivo" `follow()` muove la telecamera; prova con GPS simulato: `python3 test/guida3d.py`.
+Pulsante 2D/3D sulla mappa. Rilievo da Terrain Tiles (AWS), palazzi da OpenStreetMap via OpenFreeMap: dove manca l'altezza reale è stimata. In "Dal vivo" `follow()` muove la telecamera; il mezzo in terza persona è in `src/avatar.js` (modelli originali, WebGL senza librerie); prova con GPS simulato: `python3 test/guida3d.py`.
 
 ## Lingue parlate
 
