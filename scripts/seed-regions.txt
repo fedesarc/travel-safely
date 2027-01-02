@@ -1,0 +1,122 @@
+sc it:IT-88
+de it lld:IT-32 IT-BZ
+fr it:IT-23
+it fur sl de:IT-36
+fi sv:SE-BD
+es eu:ES-NC ES-PV
+ca es:ES-IB ES-V ES-VC
+ca es oc:ES-CT
+gl es:ES-GA
+es an ca:ES-AR
+de fr:BE-WLG CH-VS CH-FR CH-BE
+fr de:BE-WAL
+nl:BE-VLG BE-VLI BE-VOV BE-VAN BE-VBR BE-VWV
+fr:BE-WNA BE-WHT BE-WLX BE-WBR CA-QC CH-GE CH-JU CH-NE CH-VD CF-BGF
+fr nl:BE-BRU
+de:CH-AG CH-AI CH-AR CH-BL CH-BS CH-GL CH-LU CH-NW CH-OW CH-SG CH-SH CH-SO CH-SZ CH-TG CH-UR CH-ZG CH-ZH
+de rm it:CH-GR
+it:CH-TI
+de hu:AT-1
+sv:FI-01
+fy nl:NL-FR
+en cy:GB-WLS
+en ga:GB-NIR
+en gd sco:GB-SCT
+en nrf:GB-JSY
+sr hr hu ro rue sk:RS-VO
+sq sr:RS-KM
+ro gag ru:MD-GA
+ru ro uk:MD-SN
+ka ab:GE-AB
+uk ru crh:UA-43
+en:CA-AB CA-BC CA-NL CA-NS CA-PE CA-SK
+en fr:CA-MB CA-NB CA-ON CA-YT
+en fr cr iu:CA-NT
+iu en fr:CA-NU
+es en:US-PR
+en haw:US-HI
+en ik esu tli:US-AK
+en ch:US-GU
+en sm:US-AS
+en ch cal:US-MP
+es en:CO-CAS HN-IB
+es arn:CL-AR
+es ay qu:BO-L
+fr gcr:FR-973
+fr wls:FR-WF
+pap nl:NL-AW NL-BQ1
+pap nl en:NL-CW
+nl en:BQ-SE NL-BQ2 NL-SX
+en yue zh:CN-HK
+yue zh pt:CN-MO
+bo zh:CN-XZ
+ug zh:CN-XJ
+mn zh:CN-NM
+za zh:CN-GX
+hi:IN-CG IN-HR IN-RJ
+as bn brx:IN-AS
+hi ur en:IN-DL
+ks hi ur en:IN-JK
+en hi ur:IN-LA
+gu hi mr en:IN-DH
+hi bn mai sat ur:IN-JH
+ml en:IN-KL
+kn:IN-KA
+mr:IN-MH
+en kha:IN-ML
+or:IN-OD
+ta fr te ml en:IN-PY
+ta en:IN-TN
+te ur:IN-AP IN-TS
+hi ur:IN-UP
+hi sa:IN-UK
+bn en hi ne or sat te ur:IN-WB
+hi ta:IN-AN
+gu hi:IN-GJ
+pa:IN-PB
+kok:IN-GA
+mni:IN-MN
+lus en:IN-MZ
+ur en:PK-JK
+sd ur:PK-SD
+id ace:ID-AC
+id jv:ID-JT ID-YO
+id jv mad:ID-JI
+id su:ID-JB
+so:ET-SO
+ti:ET-TI
+om:ET-HA ET-OR
+am:ET-AA ET-AM ET-BE ET-GA
+aa:ET-AF
+xh af en:ZA-WC
+ckb ar:IQ-SU IQ-AR
+ku ar:IQ-DA
+ar fr:DJ-DJ
+kaa uz:UZ-QR
+ru tg uz ky:TJ-RA
+ja en:PW-010
+en ho tpi:PG-NCD
+ru ady:RU-AD
+ru alt:RU-AL
+ru ba:RU-BA
+ru bxr:RU-BU
+ru ce:RU-CE
+ru ckt:RU-CHU
+ru cv:RU-CU
+ru av az ce dar kum lbe lez nog:RU-DA
+ru inh:RU-IN
+ru kbd krc:RU-KB
+ru abq kbd krc nog:RU-KC
+ru xal:RU-KL
+ru kv:RU-KO
+ru mrj chm:RU-ME
+ru mdf myv:RU-MO
+ru yrk:RU-NEN RU-YAN
+ru sah:RU-SA
+ru os:RU-SE
+ru tt:RU-TA
+ru tyv:RU-TY
+ru udm:RU-UD
+ru kjh:RU-KK
+ru yi:RU-YEV
+ru krl:RU-KR

@@ -293,5 +293,10 @@
  "par_title": "So kommen {n} von 100 zustande",
  "par_intro": "Start bei 100. Jeder Punkt zieht etwas ab, die schwersten zuerst. Tippe für Details.",
  "par_max": "max. {n}",
- "par_unk": "Nicht geprüft, Daten fehlen: {s}."
+ "par_unk": "Nicht geprüft, Daten fehlen: {s}.",
+ "lg_title": "Gesprochene Sprachen",
+ "lg_reg": "Amtlich hier ({p}):",
+ "lg_cty": "Im Land ({p}): geschätzter Anteil der Menschen, die die Sprache sprechen können",
+ "lg_off": "Amtssprache",
+ "lg_more": "Weitere Sprachen: {n}"
 }

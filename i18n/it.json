@@ -293,5 +293,10 @@
  "par_title": "Come si arriva a {n} su 100",
  "par_intro": "Si parte da 100. Ogni voce toglie punti: prima quelle che pesano di più. Toccane una per i dettagli.",
  "par_max": "max {n}",
- "par_unk": "Non verificati, dati mancanti: {s}."
+ "par_unk": "Non verificati, dati mancanti: {s}.",
+ "lg_title": "Lingue parlate",
+ "lg_reg": "Ufficiali qui ({p}):",
+ "lg_cty": "Nel paese ({p}): quota stimata di persone che sanno parlare ogni lingua",
+ "lg_off": "ufficiale",
+ "lg_more": "Altre lingue: {n}"
 }

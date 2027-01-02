@@ -293,5 +293,10 @@
  "par_title": "Cómo se llega a {n} sobre 100",
  "par_intro": "Se parte de 100. Cada punto resta; primero los que más pesan. Toca uno para ver los detalles.",
  "par_max": "máx. {n}",
- "par_unk": "Sin comprobar, faltan datos: {s}."
+ "par_unk": "Sin comprobar, faltan datos: {s}.",
+ "lg_title": "Idiomas hablados",
+ "lg_reg": "Oficiales aquí ({p}):",
+ "lg_cty": "En el país ({p}): porcentaje estimado de personas que saben hablar cada idioma",
+ "lg_off": "oficial",
+ "lg_more": "Otros idiomas: {n}"
 }

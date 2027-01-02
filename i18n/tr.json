@@ -293,5 +293,10 @@
  "par_title": "100 üzerinden {n} nasıl çıktı",
  "par_intro": "100'den başlanır. Her madde puan düşürür, en ağır olanlar önce gelir. Ayrıntılar için dokun.",
  "par_max": "en çok {n}",
- "par_unk": "Denetlenemedi, veri yok: {s}."
+ "par_unk": "Denetlenemedi, veri yok: {s}.",
+ "lg_title": "Konuşulan diller",
+ "lg_reg": "Burada resmî ({p}):",
+ "lg_cty": "Ülkede ({p}): her dili konuşabilenlerin tahmini oranı",
+ "lg_off": "resmî",
+ "lg_more": "Diğer diller: {n}"
 }

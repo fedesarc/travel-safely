@@ -293,5 +293,10 @@
  "par_title": "How we get to {n} out of 100",
  "par_intro": "We start from 100. Each item takes points away; the heaviest come first. Tap one for details.",
  "par_max": "max {n}",
- "par_unk": "Not checked, no data: {s}."
+ "par_unk": "Not checked, no data: {s}.",
+ "lg_title": "Languages spoken",
+ "lg_reg": "Official here ({p}):",
+ "lg_cty": "In {p}: estimated share of people who can speak each language",
+ "lg_off": "official",
+ "lg_more": "Other languages: {n}"
 }

@@ -293,5 +293,10 @@
  "par_title": "Cara mendapat {n} dari 100",
  "par_intro": "Mulai dari 100. Setiap hal mengurangi poin, yang terberat lebih dulu. Ketuk untuk detailnya.",
  "par_max": "maks. {n}",
- "par_unk": "Belum diperiksa, data tidak ada: {s}."
+ "par_unk": "Belum diperiksa, data tidak ada: {s}.",
+ "lg_title": "Bahasa yang digunakan",
+ "lg_reg": "Resmi di sini ({p}):",
+ "lg_cty": "Di negara ini ({p}): perkiraan persentase orang yang bisa berbicara tiap bahasa",
+ "lg_off": "resmi",
+ "lg_more": "Bahasa lain: {n}"
 }

@@ -293,5 +293,10 @@
  "par_title": "Como chegamos a {n} de 100",
  "par_intro": "Partimos de 100. Cada item tira pontos, os mais pesados primeiro. Toque em um para ver os detalhes.",
  "par_max": "máx. {n}",
- "par_unk": "Não verificado, faltam dados: {s}."
+ "par_unk": "Não verificado, faltam dados: {s}.",
+ "lg_title": "Idiomas falados",
+ "lg_reg": "Oficiais aqui ({p}):",
+ "lg_cty": "No país ({p}): percentagem estimada de pessoas que sabem falar cada idioma",
+ "lg_off": "oficial",
+ "lg_more": "Outros idiomas: {n}"
 }

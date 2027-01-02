@@ -6,7 +6,7 @@ import {dist,parseCoords,dms,countryAt,wrapLon} from './geo.js';
 import {getJSON,clearFresh} from './net.js';
 import {MODES,byMode,routeRisk,pick,safer,nearestOn,toGPX,road} from './routing.js';
 import {COL,BASES,OVERLAYS,initMap,setMap,setEvents,setAlerts,setSignals,setRoute,feature,fly,fit,marker,hasMap} from './map.js';
-import emergency from '../data/emergency.json';import rescue from '../data/rescue.json';import countries from '../data/countries.json';
+import emergency from '../data/emergency.json';import rescue from '../data/rescue.json';import countries from '../data/countries.json';import tongues from '../data/languages.json';
 import icons from './icons.js';
 const V=__VERSION__,$=s=>document.querySelector(s),h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),I=n=>icons[n]||'',url=u=>/^https?:\/\//i.test(u||'')?h(u):'#';
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -31,6 +31,11 @@ async function loadNews(A){const a=A.place?.address||{};const n=a.city||a.town||
  if(!l?.length&&A.cc)try{const c=await countryNews(A.cc);if(c.length){l=c;A.newsFor=A.cc}}catch{}A.news=l}
 function facts(A){const c=A.wx?.current,o=[];if(c)o.push([T('c_met'),`${num(Math.round(c.temperature_2m))} °C, ${num(Math.round(c.wind_speed_10m))} km/h`]);if(A.alt!=null&&!A.sea)o.push([T('c_ter'),num(Math.round(A.alt))+' m']);if(A.marine?.current?.wave_height!=null)o.push([T('c_met'),T('f_waves',{n:A.marine.current.wave_height})]);if(A.aqi!=null)o.push([T('c_air'),'AQI '+Math.round(A.aqi)]);return o.map(x=>`<div class="fact"><span>${h(x[0])}</span><b dir="auto"><bdi>${h(x[1])}</bdi></b></div>`).join('')}
 const STRICT='AU NZ JP IS SG HK TW GB IE MT FI NO MY AE'.split(' ');
+// lingue: prima quelle ufficiali della regione (codice ISO dato da OpenStreetMap), poi quelle del paese
+const langName=k=>tongues.n[lang()]?.[k]||tongues.n.en[k]||k;
+function speak(A){const L=!A.sea&&tongues.c[A.cc];if(!L)return'';const a=A.place?.address||{},k=Object.keys(a).filter(x=>/^ISO3166-2/.test(x)).sort().reverse().find(x=>tongues.r[a[x]]),reg=k&&(/lvl[3-5]$/.test(k)&&(a.state||a.region||a.province)||a.county||a.state_district||a.province||a.state||a.region||a.city);
+ const row=([c,p,o])=>`<div class="fact"><span><bdi>${h(cap(langName(c)))}</bdi>${o?` <small class="mut">${h(T('lg_off'))}</small>`:''}</span><b dir="ltr">${p<1?'&lt; 1':num(Math.round(p))}%</b></div>`,top=[...L].sort((x,y)=>(y[2]&&y[1]>=5?1:0)-(x[2]&&x[1]>=5?1:0)||y[1]-x[1]),rest=top.slice(5);
+ return`<h2>${h(T('lg_title'))}</h2>`+(k?`<p><b>${h(T('lg_reg',{p:reg||country(A.cc)}))}</b> <bdi>${h(tongues.r[a[k]].split(' ').map(langName).join(', '))}</bdi></p>`:'')+`<p class="mut">${h(T('lg_cty',{p:country(A.cc)}))}</p>`+top.slice(0,5).map(row).join('')+(rest.length?det('lg','<span></span>',h(T('lg_more',{n:rest.length})),rest.map(row).join('')):'')+`<p class="mut"><a href="https://cldr.unicode.org/" target="_blank" rel="noopener">Unicode CLDR</a>${k?', <a href="https://www.wikidata.org/wiki/Property:P37" target="_blank" rel="noopener">Wikidata</a>':''}</p>`}
 function restr(A){if(A.sea||!A.cc)return'';const t=(A.uk?.topics||[]).filter(x=>!x.c),c=countries[A.cc];let o=`<h2>${h(T('restr'))}</h2>`;if(A.uk)o+=t.length?`<p class="mut">${h(T('restr_intro'))}</p>`+t.map(x=>det('r-'+x.id,'<span></span>',h(T('t_'+x.id)[0].toUpperCase()+T('t_'+x.id).slice(1)),quote(x.t,x.u))).join(''):`<p>${h(T('restr_none'))}</p>`;const z=A.items.filter(i=>/muslim|women|sacred|permit|forb/.test(i.z||''));if(z.length)o+=why(z);
  o+=det('pets','<span></span>',h(T('pets')),`<p>${h(T(c?.eu?'pet_eu':STRICT.includes(A.cc)?'pet_strict':'pet_gen'))}</p>`);if(A.uk?.entry)o+=det('entry','<span></span>',h(T('entry')),quote(A.uk.entry.t,A.uk.entry.u));return o}
 const quote=(t,u)=>`<blockquote lang="en" dir="ltr"><span>${h(t)}</span> <button data-tr>${h(T('translate'))}</button></blockquote><span class="mut">${h(T('original'))}. <a href="${url(u)}" target="_blank" rel="noopener">UK FCDO</a></span>`;
@@ -45,7 +50,7 @@ function placeView(){const A=S.cur;if(!A)return`<h1>Travel Safely</h1><p>${h(T('
  if(A.done&&A.score==null)o+=`<div class="note">${h(T('too_few'))}</div>`;else if(A.score!=null&&(A.done||Object.keys(A.src).length>3))o+=`<div class="verdict L${lv}">${rose(A)}<div><div class="saf"><span>${h(T('safety'))}</span><b>${100-A.score}<small>/100</small></b></div><div class="lv">${h(riskLv(A.score))}</div>${byPts(A).slice(0,1).map(p=>`<p class="main"><b>${h(cap(T(p.name)))}&nbsp;−${p.pts}</b> ${h(T(p.l[0].k,p.l[0].p))}</p>`).join('')}</div></div><p class="adv">${h(T('adv'+lv))}</p>`;
  o+=srcHTML(A)+`<div class="row"><button class="btn" data-a="add">${I('plus')}${h(T('add_stop'))}</button></div>`;
  if(A.params&&A.score!=null)o+=paramHTML(A);else if(A.done&&A.items.length)o+=`<h2>${h(T('reasons'))}</h2>`+why([...A.items].sort((a,b)=>b.s-a.s),8);
- o+=`<div style="margin-top:12px">${facts(A)}</div>`+newsHTML(A)+restr(A)+`<p class="mut" style="margin-top:22px">${h(T('disclaimer'))}</p>`;return o}
+ o+=`<div style="margin-top:12px">${facts(A)}</div>`+speak(A)+newsHTML(A)+restr(A)+`<p class="mut" style="margin-top:22px">${h(T('disclaimer'))}</p>`;return o}
 // ---------- viaggio
 const saveStops=()=>ls.set('stops',S.stops.map(({p,name,sea})=>({p,name,sea})));
 function addStop(A){S.stops.push({p:A.p,name:nameOf(A),sea:A.sea??!countryAt(...A.p),score:A.score,cc:A.cc});S.trip=null;saveStops();stopMarks();drawTrip();S.tab='trip';render()}
