@@ -53,3 +53,5 @@ header{padding:0}
 #toast{bottom:auto;top:calc(var(--sat) + 66px);inset-inline:10px;max-width:none}.nomap{padding:calc(var(--sat) + 80px) 20px 0}
 dialog{width:100%;max-width:none;margin:auto 0 0;border-width:1.5px 0 0;border-radius:16px 16px 0 0;max-height:80dvh;padding-bottom:calc(18px + var(--sab))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#view .par summary{padding:9px 0}.par .pts{min-width:44px;text-align:end;font-size:17px;color:var(--c)}.par .bar{display:block;height:4px;background:var(--line);margin-top:5px}.par .bar i{display:block;height:100%;background:var(--c)}#view .par summary{align-items:flex-start}.par summary>span{flex:1;min-width:0}.par small{color:var(--ink2)}.par .top{display:block;margin-top:4px;line-height:1.35}.par .mx{white-space:nowrap}
+.verdict .lv{margin-top:8px;font-size:18px}.verdict .saf{font-size:14px}.verdict .saf span{display:block}.verdict .saf b{font-size:40px;line-height:1}.verdict .saf small{font-size:16px;font-weight:400;color:var(--ink2)}

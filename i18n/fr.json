@@ -210,7 +210,7 @@
  "leg_transit": "{r} de {a} à {b}",
  "charter": "Il faut affréter un bateau ou un aéronef privé.",
  "rescue_only": "Aucun moyen autorisé n'atteint ce lieu. Autorisez d'autres moyens ou contactez les secours ci-dessous.",
- "safer_t": "Variante plus sûre : risque {a} au lieu de {b}, durée {t}",
+ "safer_t": "Variante plus sûre : sécurité {a} au lieu de {b}, durée {t}",
  "safer_none": "Aucune variante plus sûre trouvée à proximité.",
  "dangers": "Dangers sur le trajet",
  "gpx": "Exporter en GPX",
@@ -283,5 +283,15 @@
  "sig_fire": "Source de chaleur vue par satellite",
  "sig_clash": "Affrontements ou violences signalés",
  "sig_protest": "Manifestations signalées",
- "sig_note": "{n} sites d'actualité. Signal automatique, peut être erroné."
+ "sig_note": "{n} sites d'actualité. Signal automatique, peut être erroné.",
+ "par_gov": "avis de voyage des gouvernements",
+ "par_rad": "radioactivité et contamination",
+ "par_sea": "état de la mer",
+ "par_resc": "hôpitaux, routes et secours",
+ "par_wx": "météo",
+ "par_air": "qualité de l'air",
+ "par_title": "Comment on arrive à {n} sur 100",
+ "par_intro": "On part de 100. Chaque critère retire des points, par ordre d'importance. Touchez-en un pour voir pourquoi.",
+ "par_max": "max. {n}",
+ "par_none": "Donnée manquante : ce critère n'a pas été vérifié."
 }

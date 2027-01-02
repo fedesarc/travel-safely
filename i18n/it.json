@@ -210,7 +210,7 @@
  "leg_transit": "{r} da {a} a {b}",
  "charter": "Serve noleggiare una barca o un velivolo privato.",
  "rescue_only": "Nessun mezzo ammesso raggiunge questo luogo. Ammetti altri mezzi o contatta i soccorsi qui sotto.",
- "safer_t": "Variante più sicura: rischio {a} invece di {b}, tempo {t}",
+ "safer_t": "Variante più sicura: sicurezza {a} invece di {b}, tempo {t}",
  "safer_none": "Nessuna variante più sicura trovata nei dintorni.",
  "dangers": "Pericoli lungo il percorso",
  "gpx": "Esporta GPX",
@@ -283,5 +283,15 @@
  "sig_fire": "Fonte di calore vista dal satellite",
  "sig_clash": "Notizie di scontri o violenze",
  "sig_protest": "Notizie di proteste",
- "sig_note": "{n} siti di notizie. Segnale automatico, può essere sbagliato."
+ "sig_note": "{n} siti di notizie. Segnale automatico, può essere sbagliato.",
+ "par_gov": "avvisi di viaggio dei governi",
+ "par_rad": "radioattività e contaminazioni",
+ "par_sea": "condizioni del mare",
+ "par_resc": "ospedali, strade e soccorsi",
+ "par_wx": "meteo",
+ "par_air": "qualità dell'aria",
+ "par_title": "Come si arriva a {n} su 100",
+ "par_intro": "Si parte da 100. Ogni voce toglie punti, in ordine di importanza. Toccane una per vedere il motivo.",
+ "par_max": "max {n}",
+ "par_none": "Dato mancante: questa voce non è stata verificata."
 }

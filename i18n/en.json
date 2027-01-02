@@ -210,7 +210,7 @@
  "leg_transit": "{r} from {a} to {b}",
  "charter": "You need to charter a private boat or aircraft.",
  "rescue_only": "No allowed means reaches this place. Allow other means or contact the rescue services below.",
- "safer_t": "Safer variation: risk {a} instead of {b}, time {t}",
+ "safer_t": "Safer variation: safety {a} instead of {b}, time {t}",
  "safer_none": "No safer variation found nearby.",
  "dangers": "Dangers along the way",
  "gpx": "Export GPX",
@@ -283,5 +283,15 @@
  "sig_fire": "Heat source seen by satellite",
  "sig_clash": "News of clashes or violence",
  "sig_protest": "News of protests",
- "sig_note": "{n} news sites. Automatic signal, it may be wrong."
+ "sig_note": "{n} news sites. Automatic signal, it may be wrong.",
+ "par_gov": "government travel warnings",
+ "par_rad": "radioactivity and contamination",
+ "par_sea": "sea conditions",
+ "par_resc": "hospitals, roads and rescue",
+ "par_wx": "weather",
+ "par_air": "air quality",
+ "par_title": "How we get to {n} out of 100",
+ "par_intro": "We start from 100. Each item takes points away, in order of importance. Tap one to see why.",
+ "par_max": "max {n}",
+ "par_none": "No data: this item could not be checked."
 }

@@ -210,7 +210,7 @@
  "leg_transit": "{r} von {a} nach {b}",
  "charter": "Du musst ein privates Boot oder Flugzeug chartern.",
  "rescue_only": "Kein erlaubtes Verkehrsmittel erreicht diesen Ort. Erlaube weitere oder kontaktiere die Rettungsdienste unten.",
- "safer_t": "Sicherere Variante: Risiko {a} statt {b}, Dauer {t}",
+ "safer_t": "Sicherere Variante: Sicherheit {a} statt {b}, Dauer {t}",
  "safer_none": "Keine sicherere Variante in der Nähe gefunden.",
  "dangers": "Gefahren auf der Strecke",
  "gpx": "GPX exportieren",
@@ -283,5 +283,15 @@
  "sig_fire": "Hitzequelle vom Satelliten",
  "sig_clash": "Nachrichten über Zusammenstöße oder Gewalt",
  "sig_protest": "Nachrichten über Proteste",
- "sig_note": "{n} Nachrichtenseiten. Automatisches Signal, kann falsch sein."
+ "sig_note": "{n} Nachrichtenseiten. Automatisches Signal, kann falsch sein.",
+ "par_gov": "Reisehinweise der Regierungen",
+ "par_rad": "Radioaktivität und Schadstoffe",
+ "par_sea": "Zustand der See",
+ "par_resc": "Krankenhäuser, Straßen und Rettung",
+ "par_wx": "Wetter",
+ "par_air": "Luftqualität",
+ "par_title": "So kommen {n} von 100 zustande",
+ "par_intro": "Start bei 100. Jeder Punkt zieht etwas ab, nach Wichtigkeit geordnet. Tippe für den Grund.",
+ "par_max": "max. {n}",
+ "par_none": "Keine Daten: Dieser Punkt wurde nicht geprüft."
 }

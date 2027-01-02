@@ -210,7 +210,7 @@
  "leg_transit": "{r} dari {a} ke {b}",
  "charter": "Anda perlu menyewa kapal atau pesawat pribadi.",
  "rescue_only": "Tidak ada transportasi yang dipilih mencapai tempat ini. Pilih yang lain atau hubungi layanan penyelamatan di bawah.",
- "safer_t": "Variasi lebih aman: risiko {a}, bukan {b}, waktu {t}",
+ "safer_t": "Variasi lebih aman: keamanan {a}, bukan {b}, waktu {t}",
  "safer_none": "Tidak ada variasi lebih aman di sekitar.",
  "dangers": "Bahaya sepanjang rute",
  "gpx": "Ekspor GPX",
@@ -283,5 +283,15 @@
  "sig_fire": "Sumber panas dari satelit",
  "sig_clash": "Berita bentrokan atau kekerasan",
  "sig_protest": "Berita protes",
- "sig_note": "{n} situs berita. Sinyal otomatis, bisa keliru."
+ "sig_note": "{n} situs berita. Sinyal otomatis, bisa keliru.",
+ "par_gov": "peringatan perjalanan pemerintah",
+ "par_rad": "radioaktivitas dan kontaminasi",
+ "par_sea": "kondisi laut",
+ "par_resc": "rumah sakit, jalan, dan penyelamatan",
+ "par_wx": "cuaca",
+ "par_air": "kualitas udara",
+ "par_title": "Cara mendapat {n} dari 100",
+ "par_intro": "Mulai dari 100. Setiap hal mengurangi poin, menurut urutan penting. Ketuk untuk melihat alasannya.",
+ "par_max": "maks. {n}",
+ "par_none": "Tidak ada data: hal ini belum diperiksa."
 }

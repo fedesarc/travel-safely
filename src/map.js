@@ -22,7 +22,7 @@ const circle=(la,lo,r)=>{const o=[];let p=null;for(let i=0;i<=40;i++){const c=de
 const alFC=()=>fc(alertShapes().map(a=>({type:'Feature',properties:{l:a.l},geometry:{type:'MultiPolygon',coordinates:a.r.map(r=>[r])}})));
 export function setAlerts(){if(map&&map.getSource('alerts'))map.getSource('alerts').setData(alFC())}
 export function setSignals(){if(map&&map.getSource('sig'))map.getSource('sig').setData(fc(signalShapes()))}
-const evFC=()=>fc(events.map(e=>({type:'Feature',properties:{k:'event',id:e.id,ty:e.ty,name:e.name,u:e.u||'',n:e.n,d:e.d||'',l:e.base<20?1:e.base<40?2:e.base<60?3:e.base<80?4:5},geometry:{type:'Point',coordinates:[e.lon,e.lat]}})));
+const evFC=()=>fc(events.map(e=>({type:'Feature',properties:{k:'event',id:e.id,ty:e.ty,name:e.name,u:e.u||'',n:e.n,d:e.d||'',l:e.base<20?1:e.base<45?2:e.base<60?3:e.base<80?4:5},geometry:{type:'Point',coordinates:[e.lon,e.lat]}})));
 function overlays(){const A=(id,s)=>map.getSource(id)||map.addSource(id,s),on=k=>cur.on.has(k);
  // etichette nella lingua scelta, dove esistono
  if(cur.base==='street')for(const l of map.getStyle().layers){const tf=l.layout?.['text-field'];if(l.type==='symbol'&&tf&&/name/.test(JSON.stringify(tf)))map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:'+lang()],['get','name:latin'],['get','name']])}

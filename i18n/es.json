@@ -210,7 +210,7 @@
  "leg_transit": "{r} de {a} a {b}",
  "charter": "Hay que alquilar un barco o una aeronave privada.",
  "rescue_only": "Ningún medio permitido llega a este lugar. Permite otros medios o contacta con los servicios de rescate de abajo.",
- "safer_t": "Variante más segura: riesgo {a} en vez de {b}, tiempo {t}",
+ "safer_t": "Variante más segura: seguridad {a} en vez de {b}, tiempo {t}",
  "safer_none": "No se encontró una variante más segura cerca.",
  "dangers": "Peligros en la ruta",
  "gpx": "Exportar GPX",
@@ -283,5 +283,15 @@
  "sig_fire": "Foco de calor visto por satélite",
  "sig_clash": "Noticias de enfrentamientos o violencia",
  "sig_protest": "Noticias de protestas",
- "sig_note": "{n} sitios de noticias. Señal automática, puede ser errónea."
+ "sig_note": "{n} sitios de noticias. Señal automática, puede ser errónea.",
+ "par_gov": "avisos de viaje de los gobiernos",
+ "par_rad": "radiactividad y contaminación",
+ "par_sea": "estado del mar",
+ "par_resc": "hospitales, carreteras y rescate",
+ "par_wx": "tiempo",
+ "par_air": "calidad del aire",
+ "par_title": "Cómo se llega a {n} sobre 100",
+ "par_intro": "Se parte de 100. Cada punto resta, por orden de importancia. Toca uno para ver el motivo.",
+ "par_max": "máx. {n}",
+ "par_none": "Sin datos: este punto no se pudo comprobar."
 }

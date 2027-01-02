@@ -9,7 +9,7 @@ import {loadAlerts,alertItems,textOnly,covered,readOK} from './alerts.js';
 import {loadSignals,signalItems,signalsOK} from './signals.js';
 import {NEWS_SERVER} from './config.js';
 export const CATS=['pol','soc','nat','met','air','ter','hea','acc'];
-export const level=s=>s==null?0:s<20?1:s<40?2:s<60?3:s<80?4:5;
+export const level=s=>s==null?0:s<20?1:s<45?2:s<60?3:s<80?4:5;
 let adv=seedAdv;
 export async function initData(){if(location.protocol==='file:')return;try{const d=await getJSON('data/advisories.json',{ttl:3600});if(d.us&&Object.keys(d.us).length>100)adv=d}catch{}}
 const r0=Math.round,UK='https://www.gov.uk/foreign-travel-advice/';
@@ -27,6 +27,8 @@ const TOPICS=[['terror','pol',/terroris(ts are (very )?likely|m in )/i,0],['kidn
 ['malaria','hea',/malaria/i,18],['dengue','hea',/dengue/i,12],['yellow','hea',/yellow fever/i,14],['rabies','hea',/rabies/i,8],['altitude','hea',/altitude sickness/i,10],['medcare','hea',/medical (facilities|care|treatment)[^.]{0,80}(limited|poor|basic|not available|expensive)/i,18],
 ['religion',0,/religio|blasphem|proselyti|bible|ramadan|islamic|mosque/i],['lgbt',0,/lgbt|same-sex|homosexual/i],['dress',0,/dress (code|modestly|conservatively)|modest dress|cover(ing)? your (face|head|shoulders)|face covering/i],['women',0,/\bwomen\b/i],['ethnic',0,/racis|ethnic|minority|nationalis|skin colour/i],['alcohol',0,/alcohol/i],['drugs',0,/illegal drugs|drug (offences|possession)|possession of drugs/i],['medicine',0,/prescription medic|controlled (drug|medic)|bring(ing)? medic/i],['photo',0,/photograph|taking photos/i],['drones',0,/drones?\b/i],['dual',0,/dual national/i],['animals',0,/wildlife|animals|\bdogs?\b|\bpets?\b/i],['smoke',0,/smok|vap(e|ing)|e-cigarette/i]];
 function clean(el){return el.textContent.replace(/\s+/g,' ').trim()}
+export function gradeText(id,text){const sen=text.split(/(?<=[.!?:])\s+/);if(id==='kidnap'){const n=sen.filter(x=>/kidnap/i.test(x)).length,strong=/(very high|high|heightened|significant) (threat|risk) of (\w+,? ){0,3}kidnap|kidnap\w* (is|are) (widespread|common)/i.test(text);return!n?0:n>=12||strong&&n>=8?88:strong||n>=8?72:n>=4?48:28}
+ const n=sen.filter(x=>/armed conflict|air ?strikes?|shelling|missiles?|drone attacks?|ongoing fighting|fighting (between|in|has|occurred)|military (activity|operations?|action)|(?<!home )invasion|hostilities|\bwar\b(?! (memorial|museum|cemeter|grave|crime))/i.test(x)).length;return!n?0:n>=8?88:n>=4?50:16}
 export async function ukAdvice(cc){const slug=countries[cc]?.s;if(!slug)return null;
  const d=await getJSON('https://www.gov.uk/api/content/foreign-travel-advice/'+slug,{ttl:1800,timeout:25000});const det=d.details;
  const parts=det.parts.map(p=>({slug:p.slug,doc:new DOMParser().parseFromString(p.body,'text/html')}));
@@ -34,15 +36,17 @@ export async function ukAdvice(cc){const slug=countries[cc]?.s;if(!slug)return n
  // usanze e leggi: si leggono solo i paragrafi sotto "Laws and cultural differences", per non confonderle con altri avvisi
  const laws=[];for(const p of parts)if(p.slug==='safety-and-security'){let on=false;for(const e of els(p,'h2,p,li')){if(e.tagName==='H2')on=/laws|cultural/i.test(e.textContent);else if(on)laws.push([p,e])}}
  const order=['safety-and-security','health','regional-risks','entry-requirements','warnings-and-insurance'];const all=parts.filter(p=>p.slug!=='getting-help').sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug)).flatMap(p=>els(p).map(e=>[p,e]));
+ const text=parts.filter(p=>p.slug!=='getting-help').map(p=>clean(p.doc.body)).join(' ');const grade=id=>gradeText(id,text);
  for(const[id,c,re,s]of TOPICS){let pool=c?all:laws;if(id==='medicine')pool=[...laws,...all.filter(x=>x[0].slug==='health')];const f=pool.find(([,e])=>{const t=clean(e);return good(t)&&re.test(t)&&!(id==='animals'&&/\bmeat|milk\b/i.test(t))});if(!f)continue;const[p,el]=f;let t=clean(el);if(el.tagName==='LI'&&el.parentElement.previousElementSibling?.tagName==='P')t=clean(el.parentElement.previousElementSibling)+' '+t;let sc=s;
   if(id==='terror'){const b=p.doc.body.textContent;if(!/Terrorists are/.test(b))continue;sc=/Terrorists are very likely/.test(b)?45:/Terrorists are likely/.test(b)?24:8}
+  if(id==='kidnap'||id==='conflict'){const g=grade(id);if(!g)continue;sc=g}
   topics.push({id,c,s:sc,t:t.length>420?t.slice(0,417)+'…':t,u:UK+slug+'/'+p.slug})}
  const ent=parts.find(p=>p.slug==='entry-requirements');let entry=null;if(ent){const h=[...ent.doc.querySelectorAll('h2,h3')].find(x=>/^visa|visa requirements/i.test(x.textContent.trim()));let e=h?.nextElementSibling,t=[];while(e&&!/^H/.test(e.tagName)&&t.join(' ').length<420){t.push(clean(e));e=e.nextElementSibling}if(t.length)entry={t:t.join(' ').slice(0,600),u:UK+slug+'/entry-requirements'}}
  return{slug,status:det.alert_status||[],change:det.change_description,updated:det.updated_at||d.public_updated_at,parts,topics,entry,u:UK+slug}}
-function ukItems(uk,names){const o=[],n='UK FCDO',u=uk.u,s=uk.status.join(' ');
+function ukItems(uk,names,cc){const o=[],n='UK FCDO',u=uk.u,s=uk.status.join(' ');
  if(/avoid_all_travel_to_whole/.test(s))o.push({c:'pol',k:'f_uk_all',s:94,n,u});else if(/avoid_all_but_essential_travel_to_whole/.test(s))o.push({c:'pol',k:'f_uk_ess',s:66,n,u});
  if(/to_parts/.test(s)){const hit=names.length&&regionHit(uk,names);o.push(hit?{c:'pol',k:'f_uk_named',p:{a:hit.name},s:hit.all?86:66,n,u:u+'/warnings-and-insurance',q:hit.q}:{c:'pol',k:'f_uk_parts',s:30,n,u:u+'/warnings-and-insurance'})}
- for(const t of uk.topics)if(t.c)o.push({c:t.c,k:'f_topic',p:{t:'@t_'+t.id},s:t.s,n,u:t.u,q:t.t});return o}
+ for(const t of uk.topics)if(t.c)o.push({c:t.c,k:'f_topic',p:{t:'@t_'+t.id},s:t.id==='conflict'&&adv.us[cc]===4?Math.max(t.s,72):t.s,n,u:t.u,q:t.t});return o}
 function regionHit(uk,names){const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');for(const p of uk.parts){if(p.slug!=='warnings-and-insurance')continue;let ctx='';for(const e of p.doc.body.querySelectorAll('p,li,h2,h3,h4')){const t=clean(e);if(/advises against all/i.test(t))ctx=t;else if(/^(H|P)/.test(e.tagName))ctx='';if(!ctx)continue;
  // si ignorano le parentesi (nomi di strade) e le eccezioni: "tranne la città di..."
  if(/\b(roads?|highways?|routes?|motorways?|railways?|[AB]\d{1,3})\b.*\b(between|from|to|via)\b/i.test(t))continue; // la città è solo un estremo di una strada a rischio
@@ -107,13 +111,21 @@ export async function osm(lat,lon,sea){const a=`${lat.toFixed(5)},${lon.toFixed(
  if(!el.some(e=>!e.tags&&e.type==='way'))A('acc','f_noroad',{km:3},46);
  return{items:o,hosp:hs?{name:hs.tags.name||'',km:D(hs),phone:hs.tags.phone||hs.tags['contact:phone'],p:hs.center?[hs.center.lat,hs.center.lon]:[hs.lat,hs.lon]}:null}}
 // ---------- combinazione
-// Il meteo passa in fretta e si può evitare aspettando: nel giudizio conta il 60%.
-// Torna a peso pieno quando è estremo (da 60 a 85 cresce gradualmente) e per onde, correnti e acqua fredda.
-export const weigh=i=>{if(i.c!=='met'||/^f_(waves|seacold|current)$/.test(i.k)||i.z==='sea')return i.s;return i.s*(.6+.4*Math.max(0,Math.min(1,(i.s-60)/25)))};
-export function combine(raw){const items=raw.map(i=>({...i,s:weigh(i)})),cats={};for(const c of CATS){const l=items.filter(i=>i.c===c).sort((a,b)=>b.s-a.s);let s=l.length?l[0].s:0;
-  if(c==='pol'){const g=l.filter(i=>/^f_(us|ca|uk_all|uk_ess|uk_parts|uk_named)$/.test(i.k)).map(i=>i.s),o=l.filter(i=>!/^f_(us|ca|uk_)/.test(i.k))[0]?.s||0;const gov=g.length?.6*Math.max(...g)+.4*g.reduce((a,b)=>a+b)/g.length:0;s=Math.max(gov,o)}
-  const rest=l.slice(1).reduce((a,i)=>a+i.s,0);s=Math.min(100,s+(100-s)*Math.min(.2,rest/900));cats[c]=Math.round(s)}
- const v=Object.values(cats).sort((a,b)=>b-a);let t=v[0];[.22,.12,.07].forEach((w,i)=>{t+=(100-t)*w*(v[i+1]||0)/100});return{cats,score:Math.round(Math.min(100,t))}}
+// ---------- punteggio di sicurezza
+// Si parte da 100. Ogni parametro toglie punti fino al suo massimo, in ordine di importanza: [sigla, massimo, testo, fonti necessarie].
+// La gravità (0-100) pesa più che in proporzione: i piccoli rischi tolgono poco, quelli seri quasi tutto il loro massimo.
+export const PARAMS=[['gov',95,'par_gov'],['war',92,'t_conflict',['UK FCDO']],['kid',85,'t_kidnap',['UK FCDO']],['rad',80,'par_rad',['OpenStreetMap']],['nat',75,'c_nat',['GDACS','USGS','@al_src']],['forb',70,'z_forb',['OpenStreetMap']],['ter',68,'c_ter',['Terrain','OpenStreetMap']],['terr',65,'t_terror',['UK FCDO']],['sea',65,'par_sea',['Open-Meteo Marine']],['resc',60,'par_resc',['OpenStreetMap']],['crime',60,'t_crime'],['wild',50,'z_wild'],['wx',45,'par_wx',['Open-Meteo']],['hea',40,'c_hea',['UK FCDO']],['air',30,'par_air',['Open-Meteo Air']],['prot',25,'t_protest',['UK FCDO']],['theft',15,'t_theft',['UK FCDO']]];
+const TP={conflict:'war',mines:'war',kidnap:'kid',terror:'terr',protest:'prot',crime:'crime',spiking:'crime',theft:'theft'},ZP={mined:'war',pirate:'kid',rad:'rad',tox:'rad',gas:'rad',sea:'sea',tide:'ter',death:'ter',wild:'wild',forb:'forb',permit:'forb',muslim:'forb',women:'forb',sacred:'forb'},KP={f_clash:'war',f_mines:'war',f_protest:'prot',f_homicide:'crime',f_contam:'rad',f_nuke:'rad',f_waves:'sea',f_seacold:'sea',f_current:'sea',f_aqi:'air',f_mil:'forb',f_mil_in:'forb',f_private:'forb',f_hosp:'resc',f_nohosp:'resc'};
+export function paramOf(i){if(/^f_(us|ca|uk_\w+)$/.test(i.k))return'gov';if(i.z)return ZP[i.z]||'resc';if(i.k==='f_zone')return'forb';if(i.k==='f_topic'){const t=TP[(i.p?.t||'').slice(3)];if(t)return t}if(i.p?.t==='@w_coast')return'sea';return KP[i.k]||{pol:'war',soc:'crime',nat:'nat',met:'wx',air:'air',ter:'ter',hea:'hea',acc:'resc'}[i.c]}
+// Il meteo passa in fretta e si può evitare aspettando: massimo 45 punti, che salgono fino a 85 quando è estremo.
+const maxOf=(id,max,sev)=>id==='wx'?max+40*Math.max(0,Math.min(1,(sev-60)/25)):max;
+function severity(id,l){if(!l.length)return 0;if(id==='gov'){const g=l.map(i=>i.s);return .6*Math.max(...g)+.4*g.reduce((a,b)=>a+b)/g.length}const s=l[0].s,rest=l.slice(1).reduce((a,i)=>a+i.s,0);return Math.min(100,s+(100-s)*Math.min(.15,rest/1200))}
+export function combine(items){const cats={},by={};for(const i of items)(by[paramOf(i)]??=[]).push(i);
+ const P=PARAMS.map(([id,max,name,need])=>{const l=(by[id]||[]).sort((a,b)=>b.s-a.s),sev=severity(id,l),m=maxOf(id,max,sev);return{id,name,need,max:Math.round(m),sev:Math.round(sev),l,x:Math.min(.999,m/100*(sev/100)**1.5)}});
+ // i punti tolti si dividono in proporzione e la somma fa esattamente 100 - sicurezza
+ const L=P.reduce((a,p)=>a-Math.log(1-p.x),0),score=Math.round(100*(1-Math.exp(-L)));for(const p of P)p.raw=L?score*-Math.log(1-p.x)/L:0;let left=score-P.reduce((a,p)=>a+(p.pts=Math.floor(p.raw)),0);[...P].sort((a,b)=>b.raw%1-a.raw%1).forEach(p=>{if(left>0&&p.raw>0){p.pts++;left--}});
+ for(const c of CATS){const l=items.filter(i=>i.c===c).map(i=>i.s*(c==='met'&&paramOf(i)==='wx'?maxOf('wx',45,i.s)/75:1));cats[c]=Math.round(Math.min(100,Math.max(0,...l)))}
+ return{cats,params:P,score}}
 export function light(p,cc,wx,ev,sea,al){const it=[...(al?[...alertItems(p),...signalItems(p)]:[]),...countryItems(cc),...zoneItems(p),...eventItems(p,ev),...(wx?wxItems(wx):[]),...(sea||[])];return{items:it,...combine(it)}}
 export async function place(lat,lon){const d=await getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(5)}&lon=${wrapLon(lon).toFixed(5)}&zoom=14&accept-language=${lang()}`,{ttl:86400,store:true});return d}
 const namesEn=async(lat,lon)=>{const d=await getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(5)}&lon=${wrapLon(lon).toFixed(5)}&zoom=10&accept-language=en`,{ttl:86400,store:true});const a=d.address||{};const o=[];for(const k of['state','region','province','state_district','county','district','city','town','municipality'])if(a[k]){o.push(a[k],a[k].replace(/\s+(Region|Province|State|Governorate|District|County|Oblast|Prefecture|Zone|Department)$/i,''))}return[...new Set(o)]};
@@ -134,7 +146,7 @@ export async function assess(lat,lon,onPart){lon=wrapLon(lon);const P=[lat,lon],
  if(A.sea||A.coastNear)jobs.push(run('Open-Meteo Marine',marine([P]),d=>{A.marine=d[0];items.push(...seaItems(d[0]))}));
  if(!A.sea)jobs.push(run('OpenStreetMap',osm(lat,lon),d=>{A.hosp=d.hosp;items.push(...d.items)}));
  if(cc==='US')jobs.push(run('NWS',getJSON(`https://api.weather.gov/alerts/active?point=${lat.toFixed(3)},${lon.toFixed(3)}`,{ttl:300}),d=>(d.features||[]).slice(0,4).forEach(f=>items.push({c:'met',k:'f_official',p:{t:f.properties.event},q:f.properties.headline,s:{Extreme:85,Severe:62,Moderate:36}[f.properties.severity]||16,n:'US National Weather Service',u:'https://www.weather.gov/'}))));
- if(countries[cc]?.s)jobs.push(run('UK FCDO',(async()=>{const uk=await ukAdvice(cc);let nm=[];if(/to_parts/.test(uk.status.join()))nm=await namesEn(lat,lon).catch(()=>[]);return{uk,nm}})(),({uk,nm})=>{A.uk=uk;items.push(...ukItems(uk,nm))}));
+ if(countries[cc]?.s)jobs.push(run('UK FCDO',(async()=>{const uk=await ukAdvice(cc);let nm=[];if(/to_parts/.test(uk.status.join()))nm=await namesEn(lat,lon).catch(()=>[]);return{uk,nm}})(),({uk,nm})=>{A.uk=uk;items.push(...ukItems(uk,nm,cc))}));
  await Promise.all(jobs);Object.assign(A,combine(items));const v=Object.values(src);A.okN=v.filter(Boolean).length;A.allN=v.length;
  // con troppo pochi dati non si dà un giudizio: meglio nessun numero che un falso "sicuro"
  if(A.okN/A.allN<.5)A.score=null;A.done=true;onPart&&onPart(A);return A}

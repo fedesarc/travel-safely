@@ -210,7 +210,7 @@
  "leg_transit": "{r}: {a} – {b}",
  "charter": "Özel tekne veya hava aracı kiralaman gerekir.",
  "rescue_only": "İzin verilen hiçbir araç buraya ulaşmıyor. Başka araçlara izin ver veya aşağıdaki kurtarma birimlerini ara.",
- "safer_t": "Daha güvenli seçenek: risk {b} yerine {a}, süre {t}",
+ "safer_t": "Daha güvenli seçenek: güvenlik {b} yerine {a}, süre {t}",
  "safer_none": "Yakında daha güvenli seçenek bulunamadı.",
  "dangers": "Yoldaki tehlikeler",
  "gpx": "GPX dışa aktar",
@@ -283,5 +283,15 @@
  "sig_fire": "Uydudan görülen ısı kaynağı",
  "sig_clash": "Çatışma veya şiddet haberleri",
  "sig_protest": "Protesto haberleri",
- "sig_note": "{n} haber sitesi. Otomatik işaret, yanlış olabilir."
+ "sig_note": "{n} haber sitesi. Otomatik işaret, yanlış olabilir.",
+ "par_gov": "hükûmetlerin seyahat uyarıları",
+ "par_rad": "radyoaktivite ve kirlilik",
+ "par_sea": "deniz durumu",
+ "par_resc": "hastane, yol ve kurtarma",
+ "par_wx": "hava durumu",
+ "par_air": "hava kalitesi",
+ "par_title": "100 üzerinden {n} nasıl çıktı",
+ "par_intro": "100'den başlanır. Her madde önem sırasına göre puan düşürür. Nedenini görmek için dokun.",
+ "par_max": "en çok {n}",
+ "par_none": "Veri yok: bu madde denetlenemedi."
 }
