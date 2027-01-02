@@ -41,6 +41,7 @@ function relief3D(){const first=map.getStyle().layers.find(l=>l.type==='symbol')
  dem3('dem3');map.setTerrain({source:'dem3',exaggeration:1.25});
  if(cur.base!=='topo'&&!map.getLayer('shade3')){dem3('dem3s');map.addLayer({id:'shade3',type:'hillshade',source:'dem3s',paint:{'hillshade-exaggeration':cur.base==='sat'?.2:.4}},map.getLayer('building')?'building':first)}
  if(!map.getStyle().layers.some(l=>l.type==='fill-extrusion')){if(!map.getSource('openmaptiles'))map.addSource('openmaptiles',{type:'vector',url:'https://tiles.openfreemap.org/planet'});map.addLayer({id:'b3',type:'fill-extrusion',source:'openmaptiles','source-layer':'building',minzoom:14,filter:['!',['has','hide_3d']],paint:{'fill-extrusion-base':['get','render_min_height'],'fill-extrusion-height':['get','render_height'],'fill-extrusion-color':cur.night?'#56617e':'#d8d2c8','fill-extrusion-opacity':.85}},first)}
+ for(const l of['building-3d','b3'])if(map.getLayer(l))map.setPaintProperty(l,'fill-extrusion-opacity',.68);
  map.setSky(cur.night?{'sky-color':'#0d1626','horizon-color':'#2a3850','fog-color':'#1b2638','sky-horizon-blend':.6,'horizon-fog-blend':.5,'fog-ground-blend':.7}:{'sky-color':'#8fc1e6','horizon-color':'#e4eef3','fog-color':'#e4eef3','sky-horizon-blend':.6,'horizon-fog-blend':.5,'fog-ground-blend':.7})}
 function hands(){if(cur.d3){map.setMaxPitch(75);map.dragRotate.enable();map.touchZoomRotate.enableRotation();map.touchPitch.enable()}else{map.dragRotate.disable();map.touchZoomRotate.disableRotation();map.touchPitch.disable()}}
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,4 +68,4 @@ export const feature=(line,c,dash,dim)=>({type:'Feature',properties:{c,dash:!!da
 export function fly(p,zoom){if(!map)return;halt();map.flyTo({center:[p[1],p[0]],zoom:zoom||map.getZoom(),padding:pad(),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:900})}
 const pad=()=>innerWidth>820?{left:document.documentElement.dir==='rtl'?40:430,right:document.documentElement.dir==='rtl'?430:40,top:40,bottom:40}:{left:30,right:30,top:90,bottom:Math.min(innerHeight*.66,(parseFloat(document.documentElement.style.getPropertyValue('--h'))||90)+110)+Math.max(0,map.getContainer().offsetHeight-innerHeight)};
 export function fit(pts){if(!map||!pts.length)return;halt();const b=new maplibregl.LngLatBounds();pts.forEach(p=>b.extend([p[1],p[0]]));map.fitBounds(b,{padding:pad(),maxZoom:14,duration:700})}
-export function marker(p,el){return new maplibregl.Marker({element:el,anchor:el.dataset.anchor||'center'}).setLngLat([p[1],p[0]]).addTo(map)}
+export function marker(p,el){return new maplibregl.Marker({element:el,anchor:el.dataset.anchor||'center',opacityWhenCovered:'1'}).setLngLat([p[1],p[0]]).addTo(map)}
