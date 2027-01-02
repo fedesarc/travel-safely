@@ -7,7 +7,7 @@ const R=(n,min,max,...i)=>{const r=combine(i);assert.equal(r.params.reduce((a,p)
 const it=[...g(25,25),hom(4),t('theft',8,'soc'),t('quake',10,'nat')];
 R('niente',0,0);R('Italia tranquilla',8,19,...it);R('Italia, allerta arancione',20,44,...it,w(58),w(58));R('Italia, meteo estremo',60,85,...it,w(88));
 const war=R('guerra (Ucraina)',88,99,...g(90,92,30),t('conflict',88),t('mines',30),hom(12)),kid=R('molti rapimenti (Nigeria)',75,97,...g(60,60,30),t('kidnap',88),t('terror',45),hom(38));
-R('solo guerra',70,80,t('conflict',88));R('solo rapimenti',65,75,t('kidnap',88));R('solo furti',0,5,t('theft',8,'soc'));R('precipizio vicino',45,70,...it,{c:'ter',k:'f_cliff',s:68});
+R('tanti rischi medi',60,79,...g(60,60,30),t('kidnap',68),t('terror',45),t('conflict',45),hom(50));R('solo guerra',70,80,t('conflict',88));R('solo rapimenti',65,75,t('kidnap',88));R('solo furti',0,5,t('theft',8,'soc'));R('precipizio vicino',45,70,...it,{c:'ter',k:'f_cliff',s:68});
 assert(war>kid);let p=-1;for(let s=0;s<=100;s++){const x=combine([w(s)]).score;assert(x>=p);p=x}
 for(let i=1;i<PARAMS.length;i++)assert(PARAMS[i][1]<=PARAMS[i-1][1],'ordine di importanza');
 assert.equal(gradeText('kidnap','Lovely place.'),0);assert.equal(gradeText('kidnap','There is a high threat of terrorist kidnap across Kenya.'),58);assert.equal(gradeText('kidnap','Kidnap happens. '.repeat(13)),88);assert.equal(gradeText('conflict','Gunpoint robbery and home invasion can happen. Visit the war memorial.'),0);assert.equal(gradeText('conflict','There is shelling. '.repeat(9)),88);

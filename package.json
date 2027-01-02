@@ -1,6 +1,6 @@
 {
  "name": "travel-safely",
- "version": "0.0.15",
+ "version": "0.0.16",
  "description": "Navigatore dei rischi di viaggio",
  "scripts": {
   "build": "node scripts/build.mjs",
