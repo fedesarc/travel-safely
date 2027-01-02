@@ -14,9 +14,8 @@ with sync_playwright() as pw:
     a=st();print('verso nord',a);assert abs(a['b'])<5 and a['dir'] and a['f'] and a['pitch']==62
     for i in range(1,5):G(42.7524,13.9500+i*.0008)
     p.wait_for_timeout(600);a=st();print('verso est',a);assert abs(a['b']-90)<6;assert 0<a['c']['x']<390 and 250<a['c']['y']<740
-    p.evaluate("document.querySelector('#grip').getBoundingClientRect().top<700&&document.querySelector('#grip').click()");p.wait_for_timeout(500)
-    c=p.context.new_cdp_session(p);c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':200,'y':300}]})
-    for i in range(1,9):c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':200-i*12,'y':300+i*8}]});p.wait_for_timeout(20)
+    c=p.context.new_cdp_session(p);c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':200,'y':180}]})
+    for i in range(1,9):c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':200-i*12,'y':180+i*8}]});p.wait_for_timeout(20)
     c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});p.wait_for_timeout(700);G(42.7524,13.9540);a=st();print('trascinata',a);assert not a['f']
     p.evaluate("window.fr=0;__map.on('render',()=>fr++)");p.wait_for_timeout(3000);f=p.evaluate('[fr,document.querySelector("#panel").dataset.s,__map.isMoving()]');print('fotogrammi da fermo in 3 s',f);assert f[0]<20;p.evaluate("document.querySelector('#b-loc').click()");p.wait_for_timeout(1300);a=st();print('ricentrata',a);assert a['f'] and 0<a['c']['x']<390
     p.evaluate("document.querySelector('#b-lay').click()");p.wait_for_timeout(300);p.evaluate("document.querySelector('input[value=sat]').click()");p.wait_for_timeout(2500);a=st();print('satellite',a,p.evaluate("__map.getStyle().layers.map(l=>l.id).join()"));assert a['t']
