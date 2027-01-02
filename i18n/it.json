@@ -291,7 +291,7 @@
  "par_wx": "meteo",
  "par_air": "qualità dell'aria",
  "par_title": "Come si arriva a {n} su 100",
- "par_intro": "Si parte da 100. Ogni voce toglie punti, in ordine di importanza. Toccane una per vedere il motivo.",
+ "par_intro": "Si parte da 100. Ogni voce toglie punti: prima quelle che pesano di più. Toccane una per i dettagli.",
  "par_max": "max {n}",
- "par_none": "Dato mancante: questa voce non è stata verificata."
+ "par_unk": "Non verificati, dati mancanti: {s}."
 }

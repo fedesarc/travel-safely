@@ -291,7 +291,7 @@
  "par_wx": "cuaca",
  "par_air": "kualitas udara",
  "par_title": "Cara mendapat {n} dari 100",
- "par_intro": "Mulai dari 100. Setiap hal mengurangi poin, menurut urutan penting. Ketuk untuk melihat alasannya.",
+ "par_intro": "Mulai dari 100. Setiap hal mengurangi poin, yang terberat lebih dulu. Ketuk untuk detailnya.",
  "par_max": "maks. {n}",
- "par_none": "Tidak ada data: hal ini belum diperiksa."
+ "par_unk": "Belum diperiksa, data tidak ada: {s}."
 }

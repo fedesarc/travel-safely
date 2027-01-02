@@ -291,7 +291,7 @@
  "par_wx": "météo",
  "par_air": "qualité de l'air",
  "par_title": "Comment on arrive à {n} sur 100",
- "par_intro": "On part de 100. Chaque critère retire des points, par ordre d'importance. Touchez-en un pour voir pourquoi.",
+ "par_intro": "On part de 100. Chaque critère retire des points, les plus lourds d'abord. Touchez-en un pour les détails.",
  "par_max": "max. {n}",
- "par_none": "Donnée manquante : ce critère n'a pas été vérifié."
+ "par_unk": "Non vérifié, données manquantes : {s}."
 }

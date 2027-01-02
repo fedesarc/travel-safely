@@ -291,7 +291,7 @@
  "par_wx": "Wetter",
  "par_air": "Luftqualität",
  "par_title": "So kommen {n} von 100 zustande",
- "par_intro": "Start bei 100. Jeder Punkt zieht etwas ab, nach Wichtigkeit geordnet. Tippe für den Grund.",
+ "par_intro": "Start bei 100. Jeder Punkt zieht etwas ab, die schwersten zuerst. Tippe für Details.",
  "par_max": "max. {n}",
- "par_none": "Keine Daten: Dieser Punkt wurde nicht geprüft."
+ "par_unk": "Nicht geprüft, Daten fehlen: {s}."
 }

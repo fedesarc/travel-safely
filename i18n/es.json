@@ -291,7 +291,7 @@
  "par_wx": "tiempo",
  "par_air": "calidad del aire",
  "par_title": "Cómo se llega a {n} sobre 100",
- "par_intro": "Se parte de 100. Cada punto resta, por orden de importancia. Toca uno para ver el motivo.",
+ "par_intro": "Se parte de 100. Cada punto resta; primero los que más pesan. Toca uno para ver los detalles.",
  "par_max": "máx. {n}",
- "par_none": "Sin datos: este punto no se pudo comprobar."
+ "par_unk": "Sin comprobar, faltan datos: {s}."
 }

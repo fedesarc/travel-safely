@@ -291,7 +291,7 @@
  "par_wx": "tempo",
  "par_air": "qualidade do ar",
  "par_title": "Como chegamos a {n} de 100",
- "par_intro": "Partimos de 100. Cada item tira pontos, em ordem de importância. Toque em um para ver o motivo.",
+ "par_intro": "Partimos de 100. Cada item tira pontos, os mais pesados primeiro. Toque em um para ver os detalhes.",
  "par_max": "máx. {n}",
- "par_none": "Sem dados: este item não foi verificado."
+ "par_unk": "Não verificado, faltam dados: {s}."
 }

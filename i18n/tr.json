@@ -291,7 +291,7 @@
  "par_wx": "hava durumu",
  "par_air": "hava kalitesi",
  "par_title": "100 üzerinden {n} nasıl çıktı",
- "par_intro": "100'den başlanır. Her madde önem sırasına göre puan düşürür. Nedenini görmek için dokun.",
+ "par_intro": "100'den başlanır. Her madde puan düşürür, en ağır olanlar önce gelir. Ayrıntılar için dokun.",
  "par_max": "en çok {n}",
- "par_none": "Veri yok: bu madde denetlenemedi."
+ "par_unk": "Denetlenemedi, veri yok: {s}."
 }
