@@ -37,7 +37,7 @@ Prove: `node test/alerts.mjs`, `node test/server.mjs`, `python3 test/run3.py`.
 
 ## Come nasce il punteggio
 
-Si parte da 100 e ogni parametro di `PARAMS` in `src/risk.js` toglie punti fino a un suo massimo: avvisi dei governi 95, guerra 92, rapimenti e pirateria 85, contaminazioni 80, disastri naturali 75, luoghi vietati 70, terreno 68, terrorismo 65, mare 65, soccorsi 60, criminalità violenta 60, animali 50, meteo 45 (fino a 85 se estremo), salute 40, aria 30, proteste 25, furti 15. La gravità di ogni parametro (0-100) è elevata a 1,5: i piccoli rischi tolgono poco. Il rischio è la somma dei punti tolti; senza almeno un pericolo estremo si ferma a 79. Sotto il 50% di fonti attive non viene dato nessun giudizio. Pesi e soglie sono scelte progettuali, non uno standard ufficiale.
+Si parte da 100 e ogni parametro di `PARAMS` in `src/risk.js` toglie punti fino a un suo massimo: avvisi dei governi 95, guerra 92, rapimenti e pirateria 85, contaminazioni 80, disastri naturali 75, luoghi vietati 70, terreno 68, terrorismo 65, mare 65, soccorsi 60, criminalità violenta 60, animali 50, meteo 45 (fino a 85 se estremo), salute 40, aria 30, proteste 25, furti 15. La gravità di ogni parametro (0-100) è elevata al quadrato: i piccoli rischi tolgono poco. Il rischio è la somma dei punti tolti; senza almeno un pericolo estremo si ferma a 79. Sotto il 50% di fonti attive non viene dato nessun giudizio. Pesi e soglie sono scelte progettuali, non uno standard ufficiale.
 
 ## Limiti d'uso delle fonti
 
