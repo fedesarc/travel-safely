@@ -299,5 +299,7 @@
  "lg_cty": "In {p}: estimated share of people who can speak each language",
  "lg_off": "official",
  "lg_more": "Other languages: {n}",
- "d3": "3D view"
+ "d3": "3D view",
+ "trip_tap": "Tap the map to add a destination.",
+ "stop_added": "Stop {n} added"
 }

@@ -299,5 +299,7 @@
  "lg_cty": "No país ({p}): percentagem estimada de pessoas que sabem falar cada idioma",
  "lg_off": "oficial",
  "lg_more": "Outros idiomas: {n}",
- "d3": "Vista 3D"
+ "d3": "Vista 3D",
+ "trip_tap": "Toque no mapa para adicionar um destino.",
+ "stop_added": "Parada {n} adicionada"
 }

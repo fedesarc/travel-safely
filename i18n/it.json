@@ -299,5 +299,7 @@
  "lg_cty": "Nel paese ({p}): quota stimata di persone che sanno parlare ogni lingua",
  "lg_off": "ufficiale",
  "lg_more": "Altre lingue: {n}",
- "d3": "Vista 3D"
+ "d3": "Vista 3D",
+ "trip_tap": "Tocca la mappa per aggiungere una meta.",
+ "stop_added": "Tappa {n} aggiunta"
 }

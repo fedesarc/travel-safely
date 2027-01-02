@@ -299,5 +299,7 @@
  "lg_cty": "Di negara ini ({p}): perkiraan persentase orang yang bisa berbicara tiap bahasa",
  "lg_off": "resmi",
  "lg_more": "Bahasa lain: {n}",
- "d3": "Tampilan 3D"
+ "d3": "Tampilan 3D",
+ "trip_tap": "Ketuk peta untuk menambah tujuan.",
+ "stop_added": "Perhentian {n} ditambahkan"
 }

@@ -299,5 +299,7 @@
  "lg_cty": "Ülkede ({p}): her dili konuşabilenlerin tahmini oranı",
  "lg_off": "resmî",
  "lg_more": "Diğer diller: {n}",
- "d3": "3B görünüm"
+ "d3": "3B görünüm",
+ "trip_tap": "Varış noktası eklemek için haritaya dokun.",
+ "stop_added": "{n}. durak eklendi"
 }
