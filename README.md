@@ -44,6 +44,8 @@ Si parte da 100 e ogni parametro di `PARAMS` in `src/risk.js` toglie punti fino 
 
 Pulsante 2D/3D sulla mappa. Rilievo da Terrain Tiles (AWS), palazzi da OpenStreetMap via OpenFreeMap: dove manca l'altezza reale è stimata. In "Dal vivo" `follow()` muove la telecamera; il mezzo in terza persona è in `src/avatar.js` (modelli originali, WebGL senza librerie); prova con GPS simulato: `python3 test/guida3d.py`.
 
+Anteprima del viaggio: `src/demo.js` percorre da sola il tragitto scelto, rallentando vicino a svolte, cambi di mezzo e pericoli. Non usa né cambia la posizione vera. Prove: `node test/anteprima.mjs`, `python3 test/anteprima.py`.
+
 ## Lingue parlate
 
 `data/languages.json` nasce da `node scripts/prepare-languages.mjs`: quote per paese da Unicode CLDR (licenza Unicode-3.0), lingue ufficiali di 181 regioni da Wikidata (CC0), controllate a mano in `scripts/seed-regions.txt`. Le quote sono stime e valgono per tutto il paese.

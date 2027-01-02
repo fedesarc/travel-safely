@@ -301,5 +301,16 @@
  "lg_more": "Otros idiomas: {n}",
  "d3": "Vista 3D",
  "trip_tap": "Toca el mapa para añadir un destino.",
- "stop_added": "Parada {n} añadida"
+ "stop_added": "Parada {n} añadida",
+ "demo": "Vista previa",
+ "demo_note": "Simulación: no es tu posición real",
+ "demo_pause": "Pausa",
+ "demo_play": "Reproducir",
+ "demo_speed": "Velocidad de reproducción",
+ "nav_start": "Iniciar la navegación",
+ "me_view": "Verme en tercera persona",
+ "gps_wait": "Buscando tu posición…",
+ "gps_ok": "Posición encontrada",
+ "gps_fail": "El GPS aún no responde. Comprueba que la ubicación esté activada o acércate a una ventana.",
+ "nav_far": "Estás a {d} de la ruta. Para verla ahora usa Vista previa."
 }

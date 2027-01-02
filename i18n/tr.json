@@ -301,5 +301,16 @@
  "lg_more": "Diğer diller: {n}",
  "d3": "3B görünüm",
  "trip_tap": "Varış noktası eklemek için haritaya dokun.",
- "stop_added": "{n}. durak eklendi"
+ "stop_added": "{n}. durak eklendi",
+ "demo": "Önizleme",
+ "demo_note": "Simülasyon: gerçek konumun değil",
+ "demo_pause": "Duraklat",
+ "demo_play": "Oynat",
+ "demo_speed": "Oynatma hızı",
+ "nav_start": "Navigasyonu başlat",
+ "me_view": "Beni üçüncü şahıs gözünden göster",
+ "gps_wait": "Konumun aranıyor…",
+ "gps_ok": "Konum bulundu",
+ "gps_fail": "GPS henüz yanıt vermiyor. Konumun açık olduğunu denetle veya pencereye yaklaş.",
+ "nav_far": "Rotadan {d} uzaktasın. Şimdi görmek için Önizleme'yi kullan."
 }

@@ -301,5 +301,16 @@
  "lg_more": "Other languages: {n}",
  "d3": "3D view",
  "trip_tap": "Tap the map to add a destination.",
- "stop_added": "Stop {n} added"
+ "stop_added": "Stop {n} added",
+ "demo": "Preview",
+ "demo_note": "Simulation: this is not your real position",
+ "demo_pause": "Pause",
+ "demo_play": "Play",
+ "demo_speed": "Playback speed",
+ "nav_start": "Start navigation",
+ "me_view": "See me in third person",
+ "gps_wait": "Looking for your position…",
+ "gps_ok": "Position found",
+ "gps_fail": "No GPS signal yet. Check that location is on, or move near a window.",
+ "nav_far": "You are {d} from the route. To see it now, use Preview."
 }

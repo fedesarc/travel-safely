@@ -301,5 +301,16 @@
  "lg_more": "Weitere Sprachen: {n}",
  "d3": "3D-Ansicht",
  "trip_tap": "Tippe auf die Karte, um ein Ziel hinzuzufügen.",
- "stop_added": "Station {n} hinzugefügt"
+ "stop_added": "Station {n} hinzugefügt",
+ "demo": "Vorschau",
+ "demo_note": "Simulation: nicht dein echter Standort",
+ "demo_pause": "Pause",
+ "demo_play": "Abspielen",
+ "demo_speed": "Wiedergabegeschwindigkeit",
+ "nav_start": "Navigation starten",
+ "me_view": "Mich von hinten sehen",
+ "gps_wait": "Dein Standort wird gesucht…",
+ "gps_ok": "Standort gefunden",
+ "gps_fail": "Noch kein GPS-Signal. Prüfe, ob der Standort aktiviert ist, oder geh näher ans Fenster.",
+ "nav_far": "Du bist {d} von der Route entfernt. Nutze Vorschau, um sie jetzt zu sehen."
 }

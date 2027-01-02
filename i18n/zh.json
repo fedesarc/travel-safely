@@ -301,5 +301,16 @@
  "lg_more": "其他语言：{n}",
  "d3": "三维视图",
  "trip_tap": "点按地图即可添加目的地。",
- "stop_added": "已添加第 {n} 站"
+ "stop_added": "已添加第 {n} 站",
+ "demo": "预览",
+ "demo_note": "模拟：这不是您的真实位置",
+ "demo_pause": "暂停",
+ "demo_play": "播放",
+ "demo_speed": "播放速度",
+ "nav_start": "开始导航",
+ "me_view": "以第三人称查看我",
+ "gps_wait": "正在查找您的位置…",
+ "gps_ok": "已找到位置",
+ "gps_fail": "GPS 尚无响应。请确认定位已开启，或靠近窗户。",
+ "nav_far": "您距离路线 {d}。要立即查看，请使用“预览”。"
 }

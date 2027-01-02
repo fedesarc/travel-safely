@@ -301,5 +301,16 @@
  "lg_more": "Bahasa lain: {n}",
  "d3": "Tampilan 3D",
  "trip_tap": "Ketuk peta untuk menambah tujuan.",
- "stop_added": "Perhentian {n} ditambahkan"
+ "stop_added": "Perhentian {n} ditambahkan",
+ "demo": "Pratinjau",
+ "demo_note": "Simulasi: ini bukan posisi Anda yang sebenarnya",
+ "demo_pause": "Jeda",
+ "demo_play": "Putar",
+ "demo_speed": "Kecepatan pemutaran",
+ "nav_start": "Mulai navigasi",
+ "me_view": "Lihat saya dari sudut pandang orang ketiga",
+ "gps_wait": "Mencari posisi Anda…",
+ "gps_ok": "Posisi ditemukan",
+ "gps_fail": "GPS belum merespons. Pastikan lokasi aktif atau dekati jendela.",
+ "nav_far": "Anda berjarak {d} dari rute. Untuk melihatnya sekarang, gunakan Pratinjau."
 }
