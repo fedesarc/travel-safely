@@ -298,5 +298,6 @@
  "lg_reg": "Burada resmî ({p}):",
  "lg_cty": "Ülkede ({p}): her dili konuşabilenlerin tahmini oranı",
  "lg_off": "resmî",
- "lg_more": "Diğer diller: {n}"
+ "lg_more": "Diğer diller: {n}",
+ "d3": "3B görünüm"
 }

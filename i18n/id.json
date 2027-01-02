@@ -298,5 +298,6 @@
  "lg_reg": "Resmi di sini ({p}):",
  "lg_cty": "Di negara ini ({p}): perkiraan persentase orang yang bisa berbicara tiap bahasa",
  "lg_off": "resmi",
- "lg_more": "Bahasa lain: {n}"
+ "lg_more": "Bahasa lain: {n}",
+ "d3": "Tampilan 3D"
 }

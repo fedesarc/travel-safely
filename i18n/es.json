@@ -298,5 +298,6 @@
  "lg_reg": "Oficiales aquí ({p}):",
  "lg_cty": "En el país ({p}): porcentaje estimado de personas que saben hablar cada idioma",
  "lg_off": "oficial",
- "lg_more": "Otros idiomas: {n}"
+ "lg_more": "Otros idiomas: {n}",
+ "d3": "Vista 3D"
 }

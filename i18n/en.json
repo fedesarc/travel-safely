@@ -298,5 +298,6 @@
  "lg_reg": "Official here ({p}):",
  "lg_cty": "In {p}: estimated share of people who can speak each language",
  "lg_off": "official",
- "lg_more": "Other languages: {n}"
+ "lg_more": "Other languages: {n}",
+ "d3": "3D view"
 }

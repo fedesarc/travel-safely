@@ -57,3 +57,4 @@ dialog{width:100%;max-width:none;margin:auto 0 0;border-width:1.5px 0 0;border-r
 .verdict .lv{margin-top:8px;font-size:18px}.verdict .saf{font-size:14px}.verdict .saf span{display:block}.verdict .saf b{font-size:40px;line-height:1}.verdict .saf small{font-size:16px;font-weight:400;color:var(--ink2)}
 .verdict{align-items:start}.verdict .main{margin:8px 0 0;font-size:14px;line-height:1.35}.verdict .main b{display:block}
 #pk .g{min-width:0}#pk small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#b-3d{font:700 15px/1 inherit;font-family:inherit;color:inherit}.me[data-dir]::after{content:'';position:absolute;left:50%;top:-15px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom:13px solid #0c77d6;filter:drop-shadow(0 0 1.5px #fff)}
